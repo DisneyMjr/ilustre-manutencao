@@ -170,7 +170,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
     }
     if (typeof validated.language === 'string') {
       await flushSettings()
-      app.emit('ilustre-manutencao:language-changed')
+      app.emit('ilustreManutencao:language-changed')
     }
     // Restart game detector when gameMode settings change
     if ('gameMode' in validated) {

@@ -182,17 +182,17 @@ export function AboutPage() {
             <Heart className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-semibold text-zinc-200">{t('supportIlustre Manutenção')}</p>
+            <p className="text-[13px] font-semibold text-zinc-200">{t('supportIlustreManutencao')}</p>
             <p
               className="mt-0.5 text-[12px] leading-relaxed"
               style={{ color: 'var(--text-muted)' }}
             >
-              {t('supportIlustre ManutençãoDescription')}
+              {t('supportIlustreManutencaoDescription')}
             </p>
           </div>
           <LinkButton
             icon={Heart}
-            label={t('supportIlustre ManutençãoAction')}
+            label={t('supportIlustreManutencaoAction')}
             href="https://agenciailustre.com.br/sponsors"
           />
         </div>

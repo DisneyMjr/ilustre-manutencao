@@ -16,13 +16,13 @@ it.each([
   ['linux', true]
 ] as const)('skips restore points on %s with preference %s', async (platform, enabled) => {
   const createRestorePoint = vi.fn()
-  vi.stubGlobal('window', { ilustre-manutencao: { platform, createRestorePoint } })
+  vi.stubGlobal('window', { ilustreManutencao: { platform, createRestorePoint } })
   await prepareCleanerRestorePoint(enabled, translate)
   expect(createRestorePoint).not.toHaveBeenCalled()
 })
 it('awaits the enabled Windows restore point and reports a best-effort failure', async () => {
   const createRestorePoint = vi.fn().mockRejectedValue(new Error('Unavailable'))
-  vi.stubGlobal('window', { ilustre-manutencao: { platform: 'win32', createRestorePoint } })
+  vi.stubGlobal('window', { ilustreManutencao: { platform: 'win32', createRestorePoint } })
   await prepareCleanerRestorePoint(true, translate)
   expect(createRestorePoint).toHaveBeenCalledOnce()
   expect(toast.warning).toHaveBeenCalledOnce()

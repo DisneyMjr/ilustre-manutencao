@@ -10,7 +10,7 @@ using System.IO;
 using System.Security.Principal;
 using System.Text;
 
-public static class Ilustre ManutençãoRecycleBinDirectories {
+public static class IlustreManutencaoRecycleBinDirectories {
   public static string Query() {
     var paths = new List<string>();
     string sid = WindowsIdentity.GetCurrent().User.Value;
@@ -26,15 +26,15 @@ public static class Ilustre ManutençãoRecycleBinDirectories {
 
     return string.Join(Environment.NewLine, paths.ToArray());
   }
-}'; Write-Output ([Ilustre ManutençãoRecycleBinDirectories]::Query())`
+}'; Write-Output ([IlustreManutencaoRecycleBinDirectories]::Query())`
 
 const EMPTY_RECYCLE_BIN_SHELL_SCRIPT = `Add-Type -TypeDefinition 'using System;
 using System.Runtime.InteropServices;
 
-public static class Ilustre ManutençãoRecycleBinShell {
+public static class IlustreManutencaoRecycleBinShell {
   [DllImport("Shell32.dll", CharSet = CharSet.Unicode)]
   public static extern uint SHEmptyRecycleBin(IntPtr hwnd, string pszRootPath, uint dwFlags);
-}'; Write-Output ([Ilustre ManutençãoRecycleBinShell]::SHEmptyRecycleBin([IntPtr]::Zero, $null, 7))`
+}'; Write-Output ([IlustreManutencaoRecycleBinShell]::SHEmptyRecycleBin([IntPtr]::Zero, $null, 7))`
 
 export interface FastRecycleBinCleanResult {
   payloadsFound: number

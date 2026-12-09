@@ -25,7 +25,7 @@ describe('linux elevation', () => {
 
   describe('getLinuxRelaunchExecutable', () => {
     it('prefers the original AppImage over its temporary mounted executable', () => {
-      const exePath = '/tmp/.mount_Ilustre Manutenção123/ilustre-manutencao'
+      const exePath = '/tmp/.mount_IlustreManutencao123/ilustre-manutencao'
       const appImagePath = '/home/user/Applications/Ilustre Manutenção.AppImage'
 
       expect(getLinuxRelaunchExecutable(exePath, appImagePath, () => true)).toBe(appImagePath)

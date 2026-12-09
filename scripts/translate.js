@@ -394,7 +394,7 @@ async function main() {
     process.exit(1)
   }
 
-  console.log(`\nIlustre Manutenção i18n Translation Script`)
+  console.log(`\nIlustreManutencao i18n Translation Script`)
   console.log(`Model: ${MODEL}`)
   console.log(`Namespaces: ${nsFiles.join(', ')}`)
   console.log(`Languages: ${languages.map(([c, n]) => `${c} (${n})`).join(', ')}`)

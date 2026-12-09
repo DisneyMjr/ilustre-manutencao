@@ -25,7 +25,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { cn } from '@/lib/utils'
 import { useSettingsStore } from '@/stores/settings-store'
 import { usePlatform } from '@/hooks/usePlatform'
-import type { Ilustre ManutençãoSettings } from '@shared/types'
+import type { IlustreManutencaoSettings } from '@shared/types'
 
 const CLOUD_DASHBOARD_URL = 'https://agenciailustre.com.br'
 const CLOUD_BILLING_URL = 'https://agenciailustre.com.br/organisation/billing'
@@ -661,7 +661,7 @@ function LinkedCloudSettings({
   onSave
 }: {
   t: TFunction<'cloud'>
-  settings: Ilustre ManutençãoSettings
+  settings: IlustreManutencaoSettings
   cloudStatus: {
     status: string
     maskedApiKey: string | null
@@ -694,7 +694,7 @@ function LinkedCloudSettings({
   selectBorder: React.CSSProperties
   onReconnect: () => void
   onUnlink: () => void
-  onSave: (partial: Partial<Ilustre ManutençãoSettings>) => void
+  onSave: (partial: Partial<IlustreManutencaoSettings>) => void
 }) {
   const subscriptionRequired = isSubscriptionError(cloudStatus?.error)
 

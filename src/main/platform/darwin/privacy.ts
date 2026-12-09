@@ -1030,9 +1030,9 @@ const sysctlFilePart: StatePart<SysctlFileState> = {
             path: SYSCTL_CONF,
             edit: (content) => {
               const rest = content?.trim() ?? ''
-              const onlyIlustre Manutenção =
+              const onlyIlustreManutencao =
                 rest === '' || rest === [...SYSCTL_HEADER, SYSCTL_REVERT_NOTE].join('\n')
-              return onlyIlustre Manutenção ? prior : content
+              return onlyIlustreManutencao ? prior : content
             }
           }
         ]

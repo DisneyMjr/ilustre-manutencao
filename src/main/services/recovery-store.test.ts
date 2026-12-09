@@ -38,7 +38,7 @@ import {
   removeRecoveryEntry
 } from './recovery-store'
 
-const target = { kind: 'registry-dword' as const, key: 'HKCU\\Software\\Ilustre ManutençãoTest', name: 'Enabled' }
+const target = { kind: 'registry-dword' as const, key: 'HKCU\\Software\\IlustreManutencaoTest', name: 'Enabled' }
 const record = (apply: () => Promise<void> = async () => {}) =>
   recordRecoveryChange('privacy', 'Test setting', target, null, 1, apply)
 beforeEach(async () => {
@@ -60,7 +60,7 @@ describe('durable recovery journal', () => {
     })
     expect(await listRecoveryEntries()).toEqual([expect.objectContaining({ status: 'ready' })])
     expect(await readFile(join(state.directory, 'recovery/changes.json'), 'utf8')).not.toContain(
-      'Ilustre ManutençãoTest'
+      'IlustreManutencaoTest'
     )
   })
 

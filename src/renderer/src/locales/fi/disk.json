@@ -108,7 +108,7 @@
   "storage": {
     "title": "Tallennushistoria",
     "description": "Seuraa paikallisten kansioiden kasvua ja vertaa tallennustilan tilannekuvia",
-    "privacy": "Tilannekuvat sisältävät vain kansioiden nimet ja kokometatiedot, ja ne tallennetaan paikallisesti enintään 90 päiväksi 250 MB:n rajoissa. Yleiset poissulut ovat voimassa. Loogiset koot laskevat jokaisen tiedostopolun; linkit, muut liitetyt taltiot ja Ilustre Manutençãon omat tiedot jätetään pois. Tiedostojen sisältöä ei lueta eikä ladata.",
+    "privacy": "Tilannekuvat sisältävät vain kansioiden nimet ja kokometatiedot, ja ne tallennetaan paikallisesti enintään 90 päiväksi 250 MB:n rajoissa. Yleiset poissulut ovat voimassa. Loogiset koot laskevat jokaisen tiedostopolun; linkit, muut liitetyt taltiot ja IlustreManutencaon omat tiedot jätetään pois. Tiedostojen sisältöä ei lueta eikä ladata.",
     "add": "Seuraa kansiota",
     "folder": "Kansio",
     "choose": "Valitse seurattava kansio",

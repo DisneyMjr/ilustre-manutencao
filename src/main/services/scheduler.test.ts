@@ -10,11 +10,11 @@ vi.mock('./history-store', () => ({ getHistory: () => [] }))
 vi.mock('./logger', () => ({ logInfo: () => {}, logError: () => {} }))
 
 import { getNextScanTime, getNextRunTime, isSameDay } from './scheduler'
-import type { Ilustre ManutençãoSettings, ScheduleEntry } from '../../shared/types'
+import type { IlustreManutencaoSettings, ScheduleEntry } from '../../shared/types'
 
 function makeSettings(
-  overrides: Partial<Ilustre ManutençãoSettings['schedule']> & { enabled?: boolean } = {}
-): Ilustre ManutençãoSettings {
+  overrides: Partial<IlustreManutencaoSettings['schedule']> & { enabled?: boolean } = {}
+): IlustreManutencaoSettings {
   return {
     language: 'en',
     minimizeToTray: false,

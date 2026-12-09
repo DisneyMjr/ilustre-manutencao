@@ -1,8 +1,8 @@
-import type { Ilustre ManutençãoAPI } from '../../../preload/index'
+import type { IlustreManutencaoAPI } from '../../../preload/index'
 
 declare global {
   interface Window {
-    ilustre-manutencao: Ilustre ManutençãoAPI
+    ilustreManutencao: IlustreManutencaoAPI
   }
 }
 

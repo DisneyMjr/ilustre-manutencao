@@ -674,7 +674,7 @@ function initGui(): void {
     })
 
     // Rebuild tray menu when language changes so labels update immediately
-    app.on('ilustre-manutencao:language-changed' as any, () => {
+    app.on('ilustreManutencao:language-changed' as any, () => {
       rebuildTrayMenu()
     })
 

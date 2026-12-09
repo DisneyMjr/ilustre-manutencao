@@ -6,7 +6,7 @@ import { randomUUID } from 'crypto'
 import { logError } from './logger'
 import { matchLocaleToLanguage } from '../../shared/languages'
 import type {
-  Ilustre ManutençãoSettings,
+  IlustreManutencaoSettings,
   ScheduleEntry,
   ScheduleTaskType,
   MalwareAllowlistEntry,
@@ -32,7 +32,7 @@ function getConfigPath(): string {
 }
 
 interface StoreData {
-  settings: Ilustre ManutençãoSettings
+  settings: IlustreManutencaoSettings
   onboardingComplete: boolean
   machineId: string
   /** Last known main-window geometry; null until the window is first sized. */
@@ -350,7 +350,7 @@ function writeStore(data: StoreData): void {
   throw lastErr
 }
 
-export function getSettings(): Ilustre ManutençãoSettings {
+export function getSettings(): IlustreManutencaoSettings {
   return readStore().settings
 }
 
@@ -389,7 +389,7 @@ function runLocked(what: string, mutate: (data: StoreData) => boolean | void): P
   })
 }
 
-export function setSettings(partial: Partial<Ilustre ManutençãoSettings>): Promise<void> {
+export function setSettings(partial: Partial<IlustreManutencaoSettings>): Promise<void> {
   const write = runLocked('settings', (data) => {
     const patch = { ...partial }
     if (patch.schedules)

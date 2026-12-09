@@ -47,7 +47,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
-public static class Ilustre ManutençãoRestartManager {
+public static class IlustreManutencaoRestartManager {
   const int ERROR_SUCCESS = 0;
   const int ERROR_MORE_DATA = 234;
   const int CCH_RM_SESSION_KEY = 32;
@@ -122,7 +122,7 @@ public static class Ilustre ManutençãoRestartManager {
 }
 '@
 $paths = [string[]](Get-Content -Raw -LiteralPath '__PATH_FILE__' | ConvertFrom-Json)
-$out = @([Ilustre ManutençãoRestartManager]::Find($paths) | ForEach-Object {
+$out = @([IlustreManutencaoRestartManager]::Find($paths) | ForEach-Object {
   $processId = [int]$_.Process.dwProcessId
   $process = Get-Process -Id $processId -ErrorAction SilentlyContinue
   [PSCustomObject]@{

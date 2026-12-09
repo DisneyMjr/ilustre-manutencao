@@ -1,14 +1,14 @@
 import { create } from 'zustand'
-import type { Ilustre ManutençãoSettings } from '@shared/types'
+import type { IlustreManutencaoSettings } from '@shared/types'
 
 interface SettingsState {
-  settings: Ilustre ManutençãoSettings
+  settings: IlustreManutencaoSettings
   loaded: boolean
-  setSettings: (settings: Ilustre ManutençãoSettings) => void
-  updateSettings: (partial: Partial<Ilustre ManutençãoSettings>) => void
+  setSettings: (settings: IlustreManutencaoSettings) => void
+  updateSettings: (partial: Partial<IlustreManutencaoSettings>) => void
 }
 
-export const defaultSettings: Ilustre ManutençãoSettings = {
+export const defaultSettings: IlustreManutencaoSettings = {
   theme: 'system',
   dashboardView: 'simple',
   language: 'en',

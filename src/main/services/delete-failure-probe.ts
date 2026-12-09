@@ -12,7 +12,7 @@ using System;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-public static class Ilustre ManutençãoDeleteAccessProbe {
+public static class IlustreManutencaoDeleteAccessProbe {
   [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
   static extern SafeFileHandle CreateFileW(string name, uint access, uint share,
     IntPtr security, uint creation, uint flags, IntPtr template);
@@ -30,7 +30,7 @@ $out = @($paths | ForEach-Object {
   $path = [string]$_
   [PSCustomObject]@{
     path = $path
-    code = [Ilustre ManutençãoDeleteAccessProbe]::Probe($path, [IO.Directory]::Exists($path))
+    code = [IlustreManutencaoDeleteAccessProbe]::Probe($path, [IO.Directory]::Exists($path))
   }
 })
 ConvertTo-Json -InputObject $out -Compress`

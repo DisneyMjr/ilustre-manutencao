@@ -14,7 +14,7 @@ export interface CleanSummaryData {
   totalSizeBefore: number
 }
 
-const EXCLUDED_KEY = 'ilustre-manutencao:excluded-subcategories'
+const EXCLUDED_KEY = 'ilustreManutencao:excluded-subcategories'
 
 function loadExcluded(): Set<string> {
   try {

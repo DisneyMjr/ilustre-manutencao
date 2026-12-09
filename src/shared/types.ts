@@ -816,7 +816,7 @@ export interface ScheduleEntry {
   createdAt: string
 }
 
-export interface Ilustre ManutençãoSettings {
+export interface IlustreManutencaoSettings {
   theme: 'dark' | 'light' | 'system'
   dashboardView?: 'simple' | 'advanced'
   language: string
