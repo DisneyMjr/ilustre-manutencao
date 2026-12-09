@@ -22,9 +22,6 @@
   <a href="CLI.md"><b>CLI</b></a>
 </p>
 
-<p align="center">
-  <img src="resources/ilustre-manutencao-animated.gif" alt="Ilustre Manutenção Demo" width="800" />
-</p>
 
 ## Overview
 
