@@ -112,7 +112,7 @@ function AppearanceMenu() {
 
   const selectTheme = (nextTheme: ThemeMode) => {
     updateSettings({ theme: nextTheme })
-    window.ilustre-manutencao?.settingsSet?.({ theme: nextTheme }).catch(() => {})
+    window.ilustreManutencao?.settingsSet?.({ theme: nextTheme }).catch(() => {})
     setOpen(false)
   }
 

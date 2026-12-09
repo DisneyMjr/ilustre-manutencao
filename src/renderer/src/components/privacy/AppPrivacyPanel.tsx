@@ -30,7 +30,7 @@ export function AppPrivacyPanel() {
     setLoading(true)
     setError(false)
     try {
-      const result = await window.ilustre-manutencao.appPrivacyScan()
+      const result = await window.ilustreManutencao.appPrivacyScan()
       if (mounted.current) setReport(result)
     } catch {
       if (mounted.current) setError(true)
@@ -178,7 +178,7 @@ export function AppPrivacyPanel() {
                     onClick={async () => {
                       setSettingsError(false)
                       try {
-                        await window.ilustre-manutencao.appPrivacyOpenSettings(cap)
+                        await window.ilustreManutencao.appPrivacyOpenSettings(cap)
                       } catch {
                         setSettingsError(true)
                       }

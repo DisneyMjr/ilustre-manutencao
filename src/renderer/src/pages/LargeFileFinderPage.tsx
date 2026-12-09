@@ -44,8 +44,8 @@ export function LargeFileFinderPage() {
   const [excludeInput, setExcludeInput] = useState('')
 
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onLargeFilesProgress) return
-    return window.ilustre-manutencao.onLargeFilesProgress((data) => {
+    if (!window.ilustreManutencao?.onLargeFilesProgress) return
+    return window.ilustreManutencao.onLargeFilesProgress((data) => {
       useLargeFileStore.getState().setProgress(data)
     })
   }, [])
@@ -67,7 +67,7 @@ export function LargeFileFinderPage() {
   }, [store.result])
 
   const handleSelectDir = async () => {
-    const dir = await window.ilustre-manutencao?.largeFilesSelectDir?.()
+    const dir = await window.ilustreManutencao?.largeFilesSelectDir?.()
     if (dir) store.setDirectory(dir)
   }
 
@@ -76,7 +76,7 @@ export function LargeFileFinderPage() {
     store.reset()
     store.setStatus('scanning')
     try {
-      const result = await window.ilustre-manutencao?.largeFilesScan?.({
+      const result = await window.ilustreManutencao?.largeFilesScan?.({
         directory: store.directory,
         minFileSize: store.minFileSize,
         maxDepth: store.maxDepth,
@@ -92,7 +92,7 @@ export function LargeFileFinderPage() {
   }
 
   const handleCancel = async () => {
-    await window.ilustre-manutencao?.largeFilesCancel?.()
+    await window.ilustreManutencao?.largeFilesCancel?.()
   }
 
   const handleDelete = async () => {
@@ -101,7 +101,7 @@ export function LargeFileFinderPage() {
     store.setStatus('deleting')
     try {
       const paths = Array.from(deletingPaths)
-      const result = await window.ilustre-manutencao?.largeFilesDelete?.(paths, store.deleteMode)
+      const result = await window.ilustreManutencao?.largeFilesDelete?.(paths, store.deleteMode)
       if (result) {
         store.setDeleteResult(result)
         if (result.deleted > 0) {
@@ -479,7 +479,7 @@ export function LargeFileFinderPage() {
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
-                        window.ilustre-manutencao?.largeFilesOpenLocation?.(file.path)
+                        window.ilustreManutencao?.largeFilesOpenLocation?.(file.path)
                       }}
                       className="shrink-0 text-zinc-600 hover:text-zinc-400"
                       title={t('openLocation')}

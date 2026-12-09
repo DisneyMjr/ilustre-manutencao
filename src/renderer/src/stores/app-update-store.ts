@@ -12,12 +12,12 @@ export const useAppUpdateStore = create<AppUpdateStore>((set) => ({
   setStatus: (status) => set({ status }),
   init: () => {
     // Fetch current status
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.updaterGetStatus?.()
       .then((s) => set({ status: s }))
       .catch(() => {})
     // Listen for live updates
-    const unsub = window.ilustre-manutencao?.onUpdaterStatus?.((s) => set({ status: s }))
+    const unsub = window.ilustreManutencao?.onUpdaterStatus?.((s) => set({ status: s }))
     return () => unsub?.()
   }
 }))

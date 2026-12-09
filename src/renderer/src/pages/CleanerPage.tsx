@@ -282,8 +282,8 @@ export function CleanerPage() {
   const cleanTotalRef = useRef(1)
 
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onScanProgress) return
-    return window.ilustre-manutencao.onScanProgress((data) => {
+    if (!window.ilustreManutencao?.onScanProgress) return
+    return window.ilustreManutencao.onScanProgress((data) => {
       // Each cleaner reports 0-100% independently. Scale to overall progress
       // based on which category we're currently processing.
       if (data.phase === 'cleaning') {
@@ -323,7 +323,7 @@ export function CleanerPage() {
       store.status !== ScanStatus.Complete ||
       store.cleanSummary ||
       store.selectedItems.size === 0 ||
-      !window.ilustre-manutencao?.cleanerBlockers
+      !window.ilustreManutencao?.cleanerBlockers
     ) {
       setBlockers([])
       setCheckingBlockers(false)
@@ -335,7 +335,7 @@ export function CleanerPage() {
     setCheckingBlockers(true)
     const timer = window.setTimeout(async () => {
       try {
-        const result = await window.ilustre-manutencao.cleanerBlockers([...store.selectedItems])
+        const result = await window.ilustreManutencao.cleanerBlockers([...store.selectedItems])
         if (!cancelled && blockerRequestRef.current === requestId) setBlockers(result)
       } catch {
         if (!cancelled && blockerRequestRef.current === requestId) setBlockers([])
@@ -351,7 +351,7 @@ export function CleanerPage() {
   }, [platform, store.status, store.cleanSummary])
 
   const handleRelaunch = useCallback(() => {
-    window.ilustre-manutencao.elevationRelaunch()
+    window.ilustreManutencao.elevationRelaunch()
   }, [])
 
   const handleScan = useCallback(async () => {
@@ -367,15 +367,15 @@ export function CleanerPage() {
     const skippedForElevation: string[] = []
     try {
       const scanFns: Partial<Record<CleanerType, () => Promise<ScanResult[]>>> = {
-        [CleanerType.System]: () => window.ilustre-manutencao.systemScan(),
-        [CleanerType.Browser]: () => window.ilustre-manutencao.browserScan(),
-        [CleanerType.App]: () => window.ilustre-manutencao.appScan(),
-        [CleanerType.Gaming]: () => window.ilustre-manutencao.gamingScan(),
-        [CleanerType.RecycleBin]: () => window.ilustre-manutencao.recycleBinScan(),
-        [CleanerType.Shortcut]: () => window.ilustre-manutencao.shortcutScan(),
-        [CleanerType.Environment]: () => window.ilustre-manutencao.environmentScan(),
-        [CleanerType.Database]: () => window.ilustre-manutencao.databaseScan(),
-        [CleanerType.PrivacyTraces]: () => window.ilustre-manutencao.privacyTracesScan()
+        [CleanerType.System]: () => window.ilustreManutencao.systemScan(),
+        [CleanerType.Browser]: () => window.ilustreManutencao.browserScan(),
+        [CleanerType.App]: () => window.ilustreManutencao.appScan(),
+        [CleanerType.Gaming]: () => window.ilustreManutencao.gamingScan(),
+        [CleanerType.RecycleBin]: () => window.ilustreManutencao.recycleBinScan(),
+        [CleanerType.Shortcut]: () => window.ilustreManutencao.shortcutScan(),
+        [CleanerType.Environment]: () => window.ilustreManutencao.environmentScan(),
+        [CleanerType.Database]: () => window.ilustreManutencao.databaseScan(),
+        [CleanerType.PrivacyTraces]: () => window.ilustreManutencao.privacyTracesScan()
       }
       for (let ci = 0; ci < scannableCategories.length; ci++) {
         const cat = scannableCategories[ci]
@@ -420,8 +420,8 @@ export function CleanerPage() {
       const requestId = ++requestRef.current
       let latest: CleanerBlocker[] = []
       try {
-        if (platform === 'win32' && window.ilustre-manutencao?.cleanerBlockers) {
-          latest = await window.ilustre-manutencao.cleanerBlockers(selectedIds)
+        if (platform === 'win32' && window.ilustreManutencao?.cleanerBlockers) {
+          latest = await window.ilustreManutencao.cleanerBlockers(selectedIds)
         }
       } catch {
         // Advisory preflight failures must not prevent the confirmation dialog.
@@ -458,15 +458,15 @@ export function CleanerPage() {
       setScopedClean(null)
       const selectedIdSet = new Set(selectedIds)
       const cleanFns: Partial<Record<CleanerType, (ids: string[]) => Promise<any>>> = {
-        [CleanerType.System]: (ids) => window.ilustre-manutencao.systemClean(ids),
-        [CleanerType.Browser]: (ids) => window.ilustre-manutencao.browserClean(ids, true),
-        [CleanerType.App]: (ids) => window.ilustre-manutencao.appClean(ids),
-        [CleanerType.Gaming]: (ids) => window.ilustre-manutencao.gamingClean(ids),
-        [CleanerType.RecycleBin]: () => window.ilustre-manutencao.recycleBinClean(),
-        [CleanerType.Shortcut]: (ids) => window.ilustre-manutencao.shortcutClean(ids),
-        [CleanerType.Environment]: (ids) => window.ilustre-manutencao.environmentClean(ids),
-        [CleanerType.Database]: (ids) => window.ilustre-manutencao.databaseClean(ids),
-        [CleanerType.PrivacyTraces]: (ids) => window.ilustre-manutencao.privacyTracesClean(ids)
+        [CleanerType.System]: (ids) => window.ilustreManutencao.systemClean(ids),
+        [CleanerType.Browser]: (ids) => window.ilustreManutencao.browserClean(ids, true),
+        [CleanerType.App]: (ids) => window.ilustreManutencao.appClean(ids),
+        [CleanerType.Gaming]: (ids) => window.ilustreManutencao.gamingClean(ids),
+        [CleanerType.RecycleBin]: () => window.ilustreManutencao.recycleBinClean(),
+        [CleanerType.Shortcut]: (ids) => window.ilustreManutencao.shortcutClean(ids),
+        [CleanerType.Environment]: (ids) => window.ilustreManutencao.environmentClean(ids),
+        [CleanerType.Database]: (ids) => window.ilustreManutencao.databaseClean(ids),
+        [CleanerType.PrivacyTraces]: (ids) => window.ilustreManutencao.privacyTracesClean(ids)
       }
       let totalCleaned = 0,
         totalFiles = 0,
@@ -1461,7 +1461,7 @@ export function CleanerPage() {
                                   className="shrink-0 p-1 rounded transition-colors hover:bg-[var(--bg-hover-2)]"
                                   onClick={(e) => {
                                     e.stopPropagation()
-                                    window.ilustre-manutencao?.cleanerOpenLocation?.(result.items[0].path)
+                                    window.ilustreManutencao?.cleanerOpenLocation?.(result.items[0].path)
                                   }}
                                 >
                                   <FolderOpen
@@ -1599,7 +1599,7 @@ export function CleanerPage() {
                                           onClick={(e) => {
                                             e.preventDefault()
                                             e.stopPropagation()
-                                            window.ilustre-manutencao?.cleanerOpenLocation?.(item.path)
+                                            window.ilustreManutencao?.cleanerOpenLocation?.(item.path)
                                           }}
                                         >
                                           <FolderOpen

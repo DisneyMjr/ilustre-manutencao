@@ -25,7 +25,7 @@ export function StorageHistoryPage() {
   const [scopeId, setScopeId] = useState(''),
     [offset, setOffset] = useState(0)
   const [data, setData] = useState<Awaited<
-    ReturnType<typeof window.ilustre-manutencao.storageHistoryList>
+    ReturnType<typeof window.ilustreManutencao.storageHistoryList>
   > | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(''),
@@ -34,11 +34,11 @@ export function StorageHistoryPage() {
     [after, setAfter] = useState(''),
     [page, setPage] = useState(0)
   const [comparison, setComparison] = useState<Awaited<
-    ReturnType<typeof window.ilustre-manutencao.storageHistoryCompare>
+    ReturnType<typeof window.ilustreManutencao.storageHistoryCompare>
   > | null>(null)
   const [deleting, setDeleting] = useState<{ id: string; scope: boolean } | null>(null)
   const refresh = useCallback(async () => {
-    const result = await window.ilustre-manutencao.storageHistoryList(scopeId, offset)
+    const result = await window.ilustreManutencao.storageHistoryList(scopeId, offset)
     setData(result)
     if (!scopeId && result.scopes[0]) setScopeId(result.scopes[0].id)
   }, [scopeId, offset])
@@ -46,7 +46,7 @@ export function StorageHistoryPage() {
     let mounted = true
     const read = async () => {
       try {
-        const result = await window.ilustre-manutencao.storageHistoryList(scopeId, offset)
+        const result = await window.ilustreManutencao.storageHistoryList(scopeId, offset)
         if (mounted) {
           setData(result)
           setError('')
@@ -82,7 +82,7 @@ export function StorageHistoryPage() {
   const compare = async (nextPage = 0) => {
     setPage(nextPage)
     await run(async () =>
-      setComparison(await window.ilustre-manutencao.storageHistoryCompare(before, after, nextPage))
+      setComparison(await window.ilustreManutencao.storageHistoryCompare(before, after, nextPage))
     )
   }
   const button = 'feature-button'
@@ -99,7 +99,7 @@ export function StorageHistoryPage() {
           disabled={busy}
           onClick={() =>
             void run(async () => {
-              const added = await window.ilustre-manutencao.storageHistoryAdd()
+              const added = await window.ilustreManutencao.storageHistoryAdd()
               if (added) {
                 setScopeId(added.id)
                 setOffset(0)
@@ -160,7 +160,7 @@ export function StorageHistoryPage() {
           <button
             className={button}
             onClick={() =>
-              void window.ilustre-manutencao.storageHistoryCancel().catch((e) => setError(String(e)))
+              void window.ilustreManutencao.storageHistoryCancel().catch((e) => setError(String(e)))
             }
           >
             {t('storage.cancel')}
@@ -177,7 +177,7 @@ export function StorageHistoryPage() {
                 disabled={busy || !!capture}
                 onClick={() =>
                   void run(async () => {
-                    await window.ilustre-manutencao.storageHistoryCapture(scope.id)
+                    await window.ilustreManutencao.storageHistoryCapture(scope.id)
                     setOffset(0)
                   })
                 }
@@ -200,7 +200,7 @@ export function StorageHistoryPage() {
                 key={scope.id}
                 scope={scope}
                 disabled={busy}
-                save={(config) => run(() => window.ilustre-manutencao.storageHistoryConfigure(scope.id, config))}
+                save={(config) => run(() => window.ilustreManutencao.storageHistoryConfigure(scope.id, config))}
               />
             </details>
           </div>
@@ -302,7 +302,7 @@ export function StorageHistoryPage() {
                           <button
                             className={button}
                             disabled={busy}
-                            onClick={() => void run(() => window.ilustre-manutencao.storageHistoryExport(s.id))}
+                            onClick={() => void run(() => window.ilustreManutencao.storageHistoryExport(s.id))}
                           >
                             {t('storage.export')}
                           </button>
@@ -392,7 +392,7 @@ export function StorageHistoryPage() {
                               className={button}
                               disabled={busy || row.after === null}
                               onClick={() =>
-                                void run(() => window.ilustre-manutencao.storageHistoryOpen(after, row.path))
+                                void run(() => window.ilustreManutencao.storageHistoryOpen(after, row.path))
                               }
                             >
                               {t('storage.open')}
@@ -443,7 +443,7 @@ export function StorageHistoryPage() {
           const item = deleting!
           setDeleting(null)
           void run(async () => {
-            await window.ilustre-manutencao.storageHistoryDelete(item.id, item.scope)
+            await window.ilustreManutencao.storageHistoryDelete(item.id, item.scope)
             setBefore('')
             setAfter('')
             setComparison(null)

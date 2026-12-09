@@ -66,7 +66,7 @@ export function App() {
     const apply = (mode: 'dark' | 'light') => {
       root.classList.remove('dark', 'light')
       root.classList.add(mode)
-      window.ilustre-manutencao?.windowSetChromeTheme?.(mode)
+      window.ilustreManutencao?.windowSetChromeTheme?.(mode)
     }
     if (theme === 'system') {
       const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -85,7 +85,7 @@ export function App() {
   }, [i18n.language])
 
   useEffect(() => {
-    const p = window.ilustre-manutencao?.onboardingGet?.()
+    const p = window.ilustreManutencao?.onboardingGet?.()
     if (p) {
       p.then((done) => {
         setShowOnboarding(!done)
@@ -104,7 +104,7 @@ export function App() {
   const handleOnboardingComplete = async () => {
     setShowOnboarding(false)
     try {
-      await window.ilustre-manutencao?.onboardingSet?.(true)
+      await window.ilustreManutencao?.onboardingSet?.(true)
     } catch (err) {
       // Swallowing this is what let the wizard come back on every launch with
       // nothing to go on (issue #269). The main process forwards renderer

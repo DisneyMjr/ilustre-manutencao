@@ -26,10 +26,10 @@ i18n.use(initReactI18next).init({
   }
 })
 
-if (window.ilustre-manutencao?.platform === 'darwin') applyMacTranslations(i18n, resources)
+if (window.ilustreManutencao?.platform === 'darwin') applyMacTranslations(i18n, resources)
 
 // Sync language from persisted settings
-window.ilustre-manutencao
+window.ilustreManutencao
   ?.settingsGet?.()
   .then((settings) => {
     if (settings?.language && settings.language !== i18n.language) {

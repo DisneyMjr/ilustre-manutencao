@@ -18,16 +18,16 @@ export function AdminBanner() {
     // even when an elevated-launch preference was saved on another platform.
     if (platform === 'darwin') return
     // The platform context initially defaults to Windows while loading.
-    window.ilustre-manutencao
+    window.ilustreManutencao
       .platformInfo()
       .then(async (info) => {
         if (info.platform === 'darwin') return
-        const elevated = await window.ilustre-manutencao.elevationCheck()
+        const elevated = await window.ilustreManutencao.elevationCheck()
         if (elevated) return
         setVisible(true)
         if (!loaded || !preferElevatedLaunch || autoRelaunchTried.current) return
         autoRelaunchTried.current = true
-        window.ilustre-manutencao.elevationRelaunch()
+        window.ilustreManutencao.elevationRelaunch()
       })
       .catch(() => {})
   }, [loaded, preferElevatedLaunch, platform])
@@ -53,7 +53,7 @@ export function AdminBanner() {
       />
       <span className="text-zinc-300">{t('adminBannerMessage')}</span>
       <button
-        onClick={() => window.ilustre-manutencao.elevationRelaunch()}
+        onClick={() => window.ilustreManutencao.elevationRelaunch()}
         className="ml-1 shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition-colors"
         style={{ background: 'var(--accent-muted-bg)', color: 'var(--warning)' }}
       >

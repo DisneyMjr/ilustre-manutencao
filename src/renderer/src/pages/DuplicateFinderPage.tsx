@@ -61,8 +61,8 @@ export function DuplicateFinderPage() {
 
   // Subscribe to progress events
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onDuplicatesProgress) return
-    return window.ilustre-manutencao.onDuplicatesProgress((data) => {
+    if (!window.ilustreManutencao?.onDuplicatesProgress) return
+    return window.ilustreManutencao.onDuplicatesProgress((data) => {
       useDuplicateStore.getState().setProgress(data)
     })
   }, [])
@@ -82,7 +82,7 @@ export function DuplicateFinderPage() {
   // ── Handlers ──
 
   const handleSelectDir = async () => {
-    const dir = await window.ilustre-manutencao?.duplicatesSelectDir?.()
+    const dir = await window.ilustreManutencao?.duplicatesSelectDir?.()
     if (dir) store.setDirectory(dir)
   }
 
@@ -91,7 +91,7 @@ export function DuplicateFinderPage() {
     store.reset()
     store.setStatus('scanning')
     try {
-      const result = await window.ilustre-manutencao?.duplicatesScan?.({
+      const result = await window.ilustreManutencao?.duplicatesScan?.({
         directory: store.directory,
         minFileSize: store.minFileSize,
         maxFileSize: store.maxFileSize,
@@ -112,7 +112,7 @@ export function DuplicateFinderPage() {
   }
 
   const handleCancel = async () => {
-    await window.ilustre-manutencao?.duplicatesCancel?.()
+    await window.ilustreManutencao?.duplicatesCancel?.()
   }
 
   const handleDelete = async () => {
@@ -121,7 +121,7 @@ export function DuplicateFinderPage() {
     store.setStatus('deleting')
     try {
       const paths = Array.from(deletingPaths)
-      const result = await window.ilustre-manutencao?.duplicatesDelete?.(paths, store.deleteMode)
+      const result = await window.ilustreManutencao?.duplicatesDelete?.(paths, store.deleteMode)
       if (result) {
         store.setDeleteResult(result)
         // Build the set of successfully deleted paths (remove failures)
@@ -701,7 +701,7 @@ export function DuplicateFinderPage() {
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation()
-                                    window.ilustre-manutencao?.duplicatesOpenLocation?.(file.path)
+                                    window.ilustreManutencao?.duplicatesOpenLocation?.(file.path)
                                   }}
                                   className="shrink-0 text-zinc-600 hover:text-zinc-400"
                                   title={t('openLocation')}

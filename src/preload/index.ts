@@ -909,4 +909,4 @@ const api = {
 
 export type IlustreManutencaoAPI = typeof api
 
-contextBridge.exposeInMainWorld('ilustre-manutencao', api)
+contextBridge.exposeInMainWorld('ilustreManutencao', api)

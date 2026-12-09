@@ -601,7 +601,7 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   breachMonitorFetch: () => ({ emails: [], breaches: [] })
 }
 
-window.ilustre-manutencao = new Proxy(
+window.ilustreManutencao = new Proxy(
   {},
   {
     get: (_, name: string) => {
@@ -621,7 +621,7 @@ window.ilustre-manutencao = new Proxy(
       }
     }
   }
-) as typeof window.ilustre-manutencao
+) as typeof window.ilustreManutencao
 
 useSettingsStore.getState().setSettings(settings)
 

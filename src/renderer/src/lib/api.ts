@@ -6,4 +6,4 @@ declare global {
   }
 }
 
-export const api = window.ilustre-manutencao
+export const api = window.ilustreManutencao

@@ -39,7 +39,7 @@ export function CustomFoldersPanel() {
 
   useEffect(() => {
     let active = true
-    window.ilustre-manutencao
+    window.ilustreManutencao
       .customFoldersList()
       .then((value) => {
         if (active) setFolders(value)
@@ -117,7 +117,7 @@ export function CustomFoldersPanel() {
           onSubmit={(event) => {
             event.preventDefault()
             void run(async () => {
-              setFolders(await window.ilustre-manutencao.customFoldersAdd(name, path))
+              setFolders(await window.ilustreManutencao.customFoldersAdd(name, path))
               setName('')
               setPath('')
               setAdding(false)
@@ -159,7 +159,7 @@ export function CustomFoldersPanel() {
               style={buttonStyle}
               onClick={() =>
                 void run(async () => {
-                  const picked = await window.ilustre-manutencao.customFoldersPick()
+                  const picked = await window.ilustreManutencao.customFoldersPick()
                   if (picked) setPath(picked)
                 })
               }
@@ -197,7 +197,7 @@ export function CustomFoldersPanel() {
                 onClick={() =>
                   void run(async () => {
                     resetPreview()
-                    setResult(await window.ilustre-manutencao.customFoldersScan(folder.id))
+                    setResult(await window.ilustreManutencao.customFoldersScan(folder.id))
                   })
                 }
               >
@@ -209,7 +209,7 @@ export function CustomFoldersPanel() {
                 style={buttonStyle}
                 onClick={() =>
                   void run(async () => {
-                    setFolders(await window.ilustre-manutencao.customFoldersRemove(folder.id))
+                    setFolders(await window.ilustreManutencao.customFoldersRemove(folder.id))
                     resetPreview()
                   })
                 }
@@ -345,7 +345,7 @@ export function CustomFoldersPanel() {
           setConfirm(false)
           if (!result) return
           void run(async () => {
-            const moved = await window.ilustre-manutencao.customFoldersTrash(result.scanId, [...selected])
+            const moved = await window.ilustreManutencao.customFoldersTrash(result.scanId, [...selected])
             const trashed = new Set(moved.trashedIds)
             setResult((previous) =>
               previous

@@ -20,7 +20,7 @@ const ipcMessage = (e: unknown) =>
 export function RecoveryPage() {
   const { t } = useTranslation('history')
   const { t: tx } = useTranslation('experience')
-  const [data, setData] = useState<Awaited<ReturnType<typeof window.ilustre-manutencao.recoveryList>> | null>(
+  const [data, setData] = useState<Awaited<ReturnType<typeof window.ilustreManutencao.recoveryList>> | null>(
     null
   )
   const [offset, setOffset] = useState(0)
@@ -36,7 +36,7 @@ export function RecoveryPage() {
   const [elevated, setElevated] = useState<boolean | null>(null)
   useEffect(() => {
     if (!isWin) return
-    window.ilustre-manutencao
+    window.ilustreManutencao
       .elevationCheck()
       .then((value) => setElevated(!!value))
       .catch(() => setElevated(false))
@@ -52,8 +52,8 @@ export function RecoveryPage() {
     setLoading(true)
     try {
       const [result, registry] = await Promise.all([
-        window.ilustre-manutencao.recoveryList(offset),
-        isWin ? window.ilustre-manutencao.recoveryRegistryBackups() : Promise.resolve([])
+        window.ilustreManutencao.recoveryList(offset),
+        isWin ? window.ilustreManutencao.recoveryRegistryBackups() : Promise.resolve([])
       ])
       if (token !== request.current) return
       setData(result)
@@ -84,7 +84,7 @@ export function RecoveryPage() {
     setBusy(true)
     let outcome: { ok: boolean; message: string }
     try {
-      const result = await window.ilustre-manutencao.recoveryRegistryRestore(backup.name)
+      const result = await window.ilustreManutencao.recoveryRegistryRestore(backup.name)
       outcome = {
         ok: true,
         message: result.preRestoreBackup
@@ -130,7 +130,7 @@ export function RecoveryPage() {
         <button
           className={button}
           disabled={busy || !data?.total}
-          onClick={() => void run(() => window.ilustre-manutencao.recoveryExport())}
+          onClick={() => void run(() => window.ilustreManutencao.recoveryExport())}
         >
           {t('recovery.export')}
         </button>
@@ -256,7 +256,7 @@ export function RecoveryPage() {
         <button
           className={button}
           disabled={busy}
-          onClick={() => void run(() => window.ilustre-manutencao.recoveryOpenBackups())}
+          onClick={() => void run(() => window.ilustreManutencao.recoveryOpenBackups())}
         >
           {t('recovery.openBackups')}
         </button>
@@ -277,7 +277,7 @@ export function RecoveryPage() {
             busy={busy}
             elevated={elevated}
             onRestore={() => setRegistryConfirm(backup)}
-            onShow={() => void run(() => window.ilustre-manutencao.recoveryShowBackup(backup.name))}
+            onShow={() => void run(() => window.ilustreManutencao.recoveryShowBackup(backup.name))}
           />
         ))}
       </section>
@@ -291,7 +291,7 @@ export function RecoveryPage() {
         onConfirm={() => {
           const id = remove!
           setRemove(null)
-          void run(() => window.ilustre-manutencao.recoveryRemove(id))
+          void run(() => window.ilustreManutencao.recoveryRemove(id))
         }}
       />
       <ConfirmDialog
@@ -324,7 +324,7 @@ export function RecoveryPage() {
         onConfirm={() => {
           const id = confirm!.id
           setConfirm(null)
-          void run(() => window.ilustre-manutencao.recoveryRestore(id))
+          void run(() => window.ilustreManutencao.recoveryRestore(id))
         }}
       />
     </div>

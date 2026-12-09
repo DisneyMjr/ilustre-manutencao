@@ -32,7 +32,7 @@ export const useBreachStore = create<BreachState>((set, get) => ({
   fetch: async (retries = 3) => {
     set({ status: 'loading', error: null })
     try {
-      const result = await window.ilustre-manutencao.breachMonitorFetch()
+      const result = await window.ilustreManutencao.breachMonitorFetch()
       set({
         emails: result.emails,
         limit: result.limit,
@@ -53,14 +53,14 @@ export const useBreachStore = create<BreachState>((set, get) => ({
   addEmail: async (email: string) => {
     set({ addingEmail: true })
     try {
-      await window.ilustre-manutencao.breachMonitorAdd([email])
+      await window.ilustreManutencao.breachMonitorAdd([email])
     } catch (err) {
       set({ addingEmail: false })
       throw err
     }
     // Add succeeded — refresh is best-effort
     try {
-      const result = await window.ilustre-manutencao.breachMonitorFetch()
+      const result = await window.ilustreManutencao.breachMonitorFetch()
       set({
         emails: result.emails,
         limit: result.limit,
@@ -78,14 +78,14 @@ export const useBreachStore = create<BreachState>((set, get) => ({
     const prevUsage = get().usage
     set({ emails: prev.filter((e) => e.email !== email), usage: Math.max(0, prevUsage - 1) })
     try {
-      await window.ilustre-manutencao.breachMonitorRemove(email)
+      await window.ilustreManutencao.breachMonitorRemove(email)
     } catch (err) {
       set({ emails: prev, usage: prevUsage })
       throw err
     }
     // Delete succeeded — refresh is best-effort, don't revert on failure
     try {
-      const result = await window.ilustre-manutencao.breachMonitorFetch()
+      const result = await window.ilustreManutencao.breachMonitorFetch()
       set({ emails: result.emails, limit: result.limit, usage: result.usage })
     } catch {
       /* keep optimistic removal */
@@ -95,7 +95,7 @@ export const useBreachStore = create<BreachState>((set, get) => ({
   acknowledgeBreaches: async (breachIds: string[]) => {
     // Chunk into batches of 100 to stay within IPC validation limit
     for (let i = 0; i < breachIds.length; i += 100) {
-      await window.ilustre-manutencao.breachMonitorAcknowledge(breachIds.slice(i, i + 100))
+      await window.ilustreManutencao.breachMonitorAcknowledge(breachIds.slice(i, i + 100))
     }
     // Mark as acknowledged locally
     const now = new Date().toISOString()
@@ -116,7 +116,7 @@ export const useBreachStore = create<BreachState>((set, get) => ({
 // Eagerly fetch breach data on startup if cloud-connected,
 // and reset when cloud is unlinked
 let _breachListenerRegistered = false
-if (typeof window !== 'undefined' && window.ilustre-manutencao && !_breachListenerRegistered) {
+if (typeof window !== 'undefined' && window.ilustreManutencao && !_breachListenerRegistered) {
   _breachListenerRegistered = true
 
   // Hydrate immediately so the sidebar badge is accurate without visiting the page

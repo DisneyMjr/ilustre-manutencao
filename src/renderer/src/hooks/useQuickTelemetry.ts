@@ -16,7 +16,7 @@ export function useQuickTelemetry() {
     let timer: ReturnType<typeof setTimeout>
     const poll = async (seed = false) => {
       try {
-        const reading = await window.ilustre-manutencao?.perfQuickStats?.()
+        const reading = await window.ilustreManutencao?.perfQuickStats?.()
         if (!cancelled && reading && !seed) {
           setCurrent(reading)
           setSamples((previous) => [

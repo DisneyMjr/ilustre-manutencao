@@ -113,7 +113,7 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
 
   // Listen for progress events
   useEffect(() => {
-    const cleanup = window.ilustre-manutencao?.onServiceProgress?.((data: ServiceScanProgress) => {
+    const cleanup = window.ilustreManutencao?.onServiceProgress?.((data: ServiceScanProgress) => {
       useServiceStore.getState().setScanProgress(data)
     })
     return () => {
@@ -131,7 +131,7 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
     store.setScanProgress(null)
 
     try {
-      const result = await window.ilustre-manutencao.serviceScan()
+      const result = await window.ilustreManutencao.serviceScan()
       const s = useServiceStore.getState()
       s.setServices(result.services)
       s.setHasScanned(true)
@@ -172,7 +172,7 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
       }))
 
       try {
-        const result = await window.ilustre-manutencao.serviceApply(changes)
+        const result = await window.ilustreManutencao.serviceApply(changes)
         useServiceStore.getState().setApplyResult(result)
         if (result.succeeded > 0) {
           const key =
@@ -196,7 +196,7 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
           )
 
         // Re-scan to refresh state
-        const scanResult = await window.ilustre-manutencao.serviceScan()
+        const scanResult = await window.ilustreManutencao.serviceScan()
         useServiceStore.getState().setServices(scanResult.services)
 
         // Log to history

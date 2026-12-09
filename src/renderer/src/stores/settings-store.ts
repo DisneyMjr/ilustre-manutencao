@@ -98,7 +98,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
 
 /** Re-fetch settings from main process into the store */
 export function refreshSettings(): void {
-  window.ilustre-manutencao
+  window.ilustreManutencao
     ?.settingsGet?.()
     .then((settings) => {
       useSettingsStore.getState().setSettings(settings)
@@ -108,6 +108,6 @@ export function refreshSettings(): void {
 
 // Hydrate settings eagerly so pages that depend on them (e.g. ThreatMonitorPage)
 // don't see stale defaults before the user visits Settings.
-if (typeof window !== 'undefined' && window.ilustre-manutencao) {
+if (typeof window !== 'undefined' && window.ilustreManutencao) {
   refreshSettings()
 }

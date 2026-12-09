@@ -32,8 +32,8 @@ export function FileShredderPage() {
   const [showConfirm, setShowConfirm] = useState(false)
 
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onShredderProgress) return
-    return window.ilustre-manutencao.onShredderProgress((data) => {
+    if (!window.ilustreManutencao?.onShredderProgress) return
+    return window.ilustreManutencao.onShredderProgress((data) => {
       useFileShredderStore.getState().setProgress(data)
     })
   }, [])
@@ -44,12 +44,12 @@ export function FileShredderPage() {
   )
 
   const handleAddFiles = async () => {
-    const entries = await window.ilustre-manutencao?.shredderSelectFiles?.()
+    const entries = await window.ilustreManutencao?.shredderSelectFiles?.()
     if (entries?.length) store.addEntries(entries)
   }
 
   const handleAddFolders = async () => {
-    const entries = await window.ilustre-manutencao?.shredderSelectFolders?.()
+    const entries = await window.ilustreManutencao?.shredderSelectFolders?.()
     if (entries?.length) store.addEntries(entries)
   }
 
@@ -58,7 +58,7 @@ export function FileShredderPage() {
     store.setStatus('shredding')
     try {
       const paths = store.entries.map((e) => e.path)
-      const result = await window.ilustre-manutencao?.shredderShred?.(paths)
+      const result = await window.ilustreManutencao?.shredderShred?.(paths)
       if (result) {
         store.setResult(result)
         if (result.cancelled) {
@@ -90,7 +90,7 @@ export function FileShredderPage() {
   }
 
   const handleCancel = async () => {
-    await window.ilustre-manutencao?.shredderCancel?.()
+    await window.ilustreManutencao?.shredderCancel?.()
   }
 
   return (
@@ -296,7 +296,7 @@ export function FileShredderPage() {
                   {formatBytes(entry.size)}
                 </span>
                 <button
-                  onClick={() => window.ilustre-manutencao?.shredderOpenLocation?.(entry.path)}
+                  onClick={() => window.ilustreManutencao?.shredderOpenLocation?.(entry.path)}
                   className="shrink-0 text-zinc-600 hover:text-zinc-400"
                   title={t('openLocation')}
                 >

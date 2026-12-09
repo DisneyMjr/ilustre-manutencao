@@ -2,9 +2,9 @@ import type { TFunction } from 'i18next'
 import { toast } from 'sonner'
 
 export async function prepareCleanerRestorePoint(enabled: boolean, t: TFunction): Promise<void> {
-  if (!enabled || window.ilustre-manutencao.platform !== 'win32') return
+  if (!enabled || window.ilustreManutencao.platform !== 'win32') return
   try {
-    const result = await window.ilustre-manutencao.createRestorePoint(
+    const result = await window.ilustreManutencao.createRestorePoint(
       'Ilustre Manutenção clean \u2014 ' + new Date().toLocaleString()
     )
     if (result.success) toast.success(t('cleaner:toastRestorePointCreated'))

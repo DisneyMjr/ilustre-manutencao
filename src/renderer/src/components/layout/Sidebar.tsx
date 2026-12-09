@@ -382,7 +382,7 @@ export function Sidebar() {
   const showScheduleNudge = !hasAnySchedule && !scheduleNudgeDismissed
   const dismissScheduleNudge = useCallback(() => {
     updateSettings({ scheduleNudgeDismissed: true })
-    window.ilustre-manutencao?.settingsSet?.({ scheduleNudgeDismissed: true }).catch(() => {})
+    window.ilustreManutencao?.settingsSet?.({ scheduleNudgeDismissed: true }).catch(() => {})
   }, [updateSettings])
 
   // Filter nav items based on platform features and cloud state

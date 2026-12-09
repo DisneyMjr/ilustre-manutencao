@@ -31,33 +31,33 @@ const CLEANER_TASKS: Record<
 > = {
   'cleaner:system': {
     label: 'System',
-    scan: () => window.ilustre-manutencao.systemScan(),
-    clean: (ids) => window.ilustre-manutencao.systemClean(ids)
+    scan: () => window.ilustreManutencao.systemScan(),
+    clean: (ids) => window.ilustreManutencao.systemClean(ids)
   },
   'cleaner:browsers': {
     label: 'Browsers',
-    scan: () => window.ilustre-manutencao.browserScan(),
-    clean: (ids) => window.ilustre-manutencao.browserClean(ids)
+    scan: () => window.ilustreManutencao.browserScan(),
+    clean: (ids) => window.ilustreManutencao.browserClean(ids)
   },
   'cleaner:apps': {
     label: 'Applications',
-    scan: () => window.ilustre-manutencao.appScan(),
-    clean: (ids) => window.ilustre-manutencao.appClean(ids)
+    scan: () => window.ilustreManutencao.appScan(),
+    clean: (ids) => window.ilustreManutencao.appClean(ids)
   },
   'cleaner:gaming': {
     label: 'Gaming',
-    scan: () => window.ilustre-manutencao.gamingScan(),
-    clean: (ids) => window.ilustre-manutencao.gamingClean(ids)
+    scan: () => window.ilustreManutencao.gamingScan(),
+    clean: (ids) => window.ilustreManutencao.gamingClean(ids)
   },
   'cleaner:recycleBin': {
     label: 'Recycle Bin',
-    scan: () => window.ilustre-manutencao.recycleBinScan(),
-    clean: () => window.ilustre-manutencao.recycleBinClean()
+    scan: () => window.ilustreManutencao.recycleBinScan(),
+    clean: () => window.ilustreManutencao.recycleBinClean()
   },
   'cleaner:databases': {
     label: 'Databases',
-    scan: () => window.ilustre-manutencao.databaseScan(),
-    clean: (ids) => window.ilustre-manutencao.databaseClean(ids)
+    scan: () => window.ilustreManutencao.databaseScan(),
+    clean: (ids) => window.ilustreManutencao.databaseClean(ids)
   }
 }
 
@@ -75,7 +75,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
     startedTasks.add(taskType)
   }
   const assertAllowed = async () => {
-    const result = await window.ilustre-manutencao.scheduleAuthorize(payload.scheduleId, payload.runId)
+    const result = await window.ilustreManutencao.scheduleAuthorize(payload.scheduleId, payload.runId)
     if (!result.allowed) throw new ScheduleConditionChanged(result.reason ?? 'unavailable')
   }
   let status: 'success' | 'partial' | 'failed' | 'skipped' = 'success'
@@ -147,7 +147,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       restorePointAttempted = true
       if (!useSettingsStore.getState().settings.cleaner.createRestorePoint) return
       try {
-        await window.ilustre-manutencao.createRestorePoint(`Ilustre Manutenção scheduled clean — ${payload.scheduleName}`)
+        await window.ilustreManutencao.createRestorePoint(`Ilustre Manutenção scheduled clean — ${payload.scheduleName}`)
       } catch (error) {
         if (error instanceof ScheduleConditionChanged) throw error
         // Best-effort — don't block the clean
@@ -164,7 +164,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
         const task = CLEANER_TASKS[taskType]
         if (!task) continue
         const label =
-          taskType === 'cleaner:recycleBin' && window.ilustre-manutencao.platform === 'darwin'
+          taskType === 'cleaner:recycleBin' && window.ilustreManutencao.platform === 'darwin'
             ? 'Trash'
             : task.label
         try {
@@ -215,7 +215,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       if (taskType === 'registry' && !startedTasks.has(taskType)) {
         try {
           markStarted(taskType)
-          const entries = await window.ilustre-manutencao.registryScan()
+          const entries = await window.ilustreManutencao.registryScan()
           const found = entries.length
           totalItems += found
           const category = { found, cleaned: 0, spaceSaved: 0 }
@@ -228,7 +228,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
             if (deferredRegistryFixes) status = 'partial'
             if (batch.length) {
               await assertAllowed()
-              const result = await window.ilustre-manutencao.registryFix(batch)
+              const result = await window.ilustreManutencao.registryFix(batch)
               category.cleaned = result.fixed
               totalCleaned += result.fixed
               if (result.failed || result.fixed < batch.length) status = 'partial'
@@ -244,14 +244,14 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       if (taskType === 'drivers') {
         try {
           markStarted(taskType)
-          const result = await window.ilustre-manutencao.driverUpdateScan()
+          const result = await window.ilustreManutencao.driverUpdateScan()
           const found = result.updates.length
           totalItems += found
           if (payload.autoApply && found > 0) {
             const ids = result.updates.map((u) => u.updateId)
             try {
               await assertAllowed()
-              const installResult = await window.ilustre-manutencao.driverUpdateInstall(ids)
+              const installResult = await window.ilustreManutencao.driverUpdateInstall(ids)
               if (installResult.failed > 0) status = 'partial'
               totalCleaned += installResult.installed
               categoryResults['Drivers'] = {
@@ -277,14 +277,14 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       if (taskType === 'software-update') {
         try {
           markStarted(taskType)
-          const result = await window.ilustre-manutencao.softwareUpdateCheck()
+          const result = await window.ilustreManutencao.softwareUpdateCheck()
           const found = result.apps.length
           totalItems += found
           if (payload.autoApply && found > 0) {
             const items = result.apps.map((a) => ({ id: a.id, source: a.source }))
             try {
               await assertAllowed()
-              const updateResult = await window.ilustre-manutencao.softwareUpdateRun(items)
+              const updateResult = await window.ilustreManutencao.softwareUpdateRun(items)
               if (updateResult.failed > 0) status = 'partial'
               totalCleaned += updateResult.succeeded
               categoryResults['Software'] = {
@@ -308,7 +308,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       if (taskType === 'cve-scan') {
         try {
           markStarted(taskType)
-          const result = await window.ilustre-manutencao.cveFetch()
+          const result = await window.ilustreManutencao.cveFetch()
           totalItems += result.total
           categoryResults['Vulnerabilities'] = { found: result.total, cleaned: 0, spaceSaved: 0 }
         } catch {
@@ -322,8 +322,8 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
     await recordHistory()
 
     // Notify main process and refresh renderer state so the UI shows updated status
-    window.ilustre-manutencao.notifyScheduledScanComplete?.(totalSize, totalItems)
-    await window.ilustre-manutencao.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
+    window.ilustreManutencao.notifyScheduledScanComplete?.(totalSize, totalItems)
+    await window.ilustreManutencao.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
     refreshSettings()
 
     let desc = payload.autoApply
@@ -341,7 +341,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
       store.setProgress(null)
       status = started ? 'partial' : 'skipped'
       if (started) await recordHistory()
-      await window.ilustre-manutencao.scheduleRunComplete?.(
+      await window.ilustreManutencao.scheduleRunComplete?.(
         payload.scheduleId,
         started ? 'partial' : 'deferred',
         payload.runId
@@ -357,7 +357,7 @@ export async function runSchedule(payload: ScheduleRunPayload): Promise<void> {
     store.setProgress(null)
     status = 'failed'
     try {
-      await window.ilustre-manutencao.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
+      await window.ilustreManutencao.scheduleRunComplete?.(payload.scheduleId, status, payload.runId)
     } catch {
       /* main releases the run itself once the window reports back or goes away */
     }
@@ -377,7 +377,7 @@ export function useScheduledScan(): void {
   const queueRef = useRef<ScheduleRunPayload[]>([])
 
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onScheduleRunTrigger) return undefined
+    if (!window.ilustreManutencao?.onScheduleRunTrigger) return undefined
 
     const waitForIdle = async (): Promise<boolean> => {
       // Wait up to 5 minutes for any manual scan/clean to finish
@@ -397,7 +397,7 @@ export function useScheduledScan(): void {
             // Wait for any manual work to finish before running
             const idle = await waitForIdle()
             if (!idle) {
-              await window.ilustre-manutencao.scheduleRunComplete?.(next.scheduleId, 'deferred', next.runId)
+              await window.ilustreManutencao.scheduleRunComplete?.(next.scheduleId, 'deferred', next.runId)
               toast.warning(`"${next.scheduleName}" skipped`, {
                 description: 'Timed out waiting for manual scan to finish.'
               })
@@ -407,7 +407,7 @@ export function useScheduledScan(): void {
           } catch (error) {
             if (error instanceof ScheduleConditionChanged) throw error
             // Ensure completion is reported even on unexpected errors
-            await window.ilustre-manutencao.scheduleRunComplete?.(next.scheduleId, 'failed', next.runId)
+            await window.ilustreManutencao.scheduleRunComplete?.(next.scheduleId, 'failed', next.runId)
           }
         }
       } finally {
@@ -415,9 +415,9 @@ export function useScheduledScan(): void {
       }
     }
 
-    const unsubscribe = window.ilustre-manutencao.onScheduleRunTrigger((payload: ScheduleRunPayload) => {
+    const unsubscribe = window.ilustreManutencao.onScheduleRunTrigger((payload: ScheduleRunPayload) => {
       // Main rolls back triggers nobody acknowledges (renderer not mounted yet, reload).
-      void window.ilustre-manutencao.scheduleRunAck?.(payload.scheduleId, payload.runId).catch(() => {})
+      void window.ilustreManutencao.scheduleRunAck?.(payload.scheduleId, payload.runId).catch(() => {})
       queueRef.current.push(payload)
       if (!runningRef.current) {
         runningRef.current = true

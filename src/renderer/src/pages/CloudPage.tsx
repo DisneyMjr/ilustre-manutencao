@@ -88,14 +88,14 @@ export function CloudPage() {
   const isLinked = !!settings.cloud.apiKey
 
   const refreshCloudStatus = useCallback(() => {
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.cloudGetStatus?.()
       .then(setCloudStatus)
       .catch(() => {})
   }, [])
 
   useEffect(() => {
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.settingsGet?.()
       .then(setSettings)
       .catch(() => {})
@@ -114,7 +114,7 @@ export function CloudPage() {
 
   useEffect(() => {
     if (cloudStatus?.status !== 'connected') return
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.cveFetch?.({ page: 1 })
       .then((r) => setCveSummary({ total: r.total, librarySize: r.librarySize, ...r.summary }))
       .catch(() => {})
@@ -124,11 +124,11 @@ export function CloudPage() {
     if (!cloudApiKey.trim() || cloudApiKey.length < 10) return
     setCloudLinking(true)
     try {
-      const result = await window.ilustre-manutencao?.cloudLink?.(cloudApiKey.trim())
+      const result = await window.ilustreManutencao?.cloudLink?.(cloudApiKey.trim())
       if (result?.success) {
         setCloudApiKey('')
         toast.success(t('deviceLinkedToast'))
-        const fresh = await window.ilustre-manutencao?.settingsGet?.()
+        const fresh = await window.ilustreManutencao?.settingsGet?.()
         if (fresh) setSettings(fresh)
       } else {
         toast.error(t('linkFailedToast'), {
@@ -144,9 +144,9 @@ export function CloudPage() {
   const handleCloudUnlink = async () => {
     setCloudUnlinking(true)
     try {
-      await window.ilustre-manutencao?.cloudUnlink?.()
+      await window.ilustreManutencao?.cloudUnlink?.()
       toast.success(t('deviceUnlinkedToast'))
-      const fresh = await window.ilustre-manutencao?.settingsGet?.()
+      const fresh = await window.ilustreManutencao?.settingsGet?.()
       if (fresh) setSettings(fresh)
     } catch {
       toast.error(t('unlinkFailedToast'))
@@ -157,7 +157,7 @@ export function CloudPage() {
   const handleCloudReconnect = async () => {
     setCloudReconnecting(true)
     try {
-      await window.ilustre-manutencao?.cloudReconnect?.()
+      await window.ilustreManutencao?.cloudReconnect?.()
       refreshCloudStatus()
     } catch {
       toast.error(t('reconnectFailedToast'), { description: t('reconnectFailedDesc') })
@@ -167,7 +167,7 @@ export function CloudPage() {
 
   const save = (partial: Partial<typeof settings>) => {
     updateSettings(partial)
-    window.ilustre-manutencao?.settingsSet?.(partial).catch(() => {})
+    window.ilustreManutencao?.settingsSet?.(partial).catch(() => {})
   }
 
   const selectStyle = 'rounded-lg px-3 py-1.5 text-[13px] text-zinc-400 outline-none'

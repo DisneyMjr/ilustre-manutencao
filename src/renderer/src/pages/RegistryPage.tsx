@@ -223,7 +223,7 @@ function RegistryPageContent() {
   const recomputeStats = useStatsStore((s) => s.recompute)
 
   useEffect(() => {
-    const cleanup = window.ilustre-manutencao.onRegistryFixProgress((data) => {
+    const cleanup = window.ilustreManutencao.onRegistryFixProgress((data) => {
       useRegistryStore.getState().setFixProgress(data)
     })
     cleanupRef.current = cleanup
@@ -238,7 +238,7 @@ function RegistryPageContent() {
     store.setFixResult(null)
     store.setError(null)
     try {
-      const results = await window.ilustre-manutencao.registryScan()
+      const results = await window.ilustreManutencao.registryScan()
       useRegistryStore.getState().setEntries(Array.isArray(results) ? results : [])
       useRegistryStore.getState().setScanned(true)
     } catch (err) {
@@ -251,7 +251,7 @@ function RegistryPageContent() {
 
   const handleScanCancel = useCallback(async () => {
     try {
-      await window.ilustre-manutencao.registryScanCancel()
+      await window.ilustreManutencao.registryScanCancel()
     } catch {
       /* ignore */
     }
@@ -260,7 +260,7 @@ function RegistryPageContent() {
 
   const handleFixCancel = useCallback(async () => {
     try {
-      await window.ilustre-manutencao.registryFixCancel()
+      await window.ilustreManutencao.registryFixCancel()
     } catch {
       /* ignore */
     }
@@ -284,7 +284,7 @@ function RegistryPageContent() {
       currentEntry: t('creatingBackup')
     })
     try {
-      const result = await window.ilustre-manutencao.registryFix(selectedIds)
+      const result = await window.ilustreManutencao.registryFix(selectedIds)
       const s = useRegistryStore.getState()
       s.setFixResult(result)
       s.setEntries(s.entries.filter((e) => !selectedIds.includes(e.id)))

@@ -42,7 +42,7 @@ export function useCloudConnection(enabled: boolean): CloudConnectionState {
 
     const refresh = async () => {
       try {
-        const status = await window.ilustre-manutencao?.cloudGetStatus?.()
+        const status = await window.ilustreManutencao?.cloudGetStatus?.()
         if (!cancelled) setState(cloudConnectionStateFromStatus(status))
       } catch {
         if (!cancelled) setState('disconnected')

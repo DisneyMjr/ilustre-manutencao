@@ -51,8 +51,8 @@ export function useCleanAppPrompt() {
       let blockers: CleanerBlocker[]
       try {
         ;[running, blockers] = await Promise.all([
-          window.ilustre-manutencao.runningBrowsers(),
-          window.ilustre-manutencao.cleanerBlockers(itemIds)
+          window.ilustreManutencao.runningBrowsers(),
+          window.ilustreManutencao.cleanerBlockers(itemIds)
         ])
       } catch {
         toast.error(t('browserDetectionFailed'))
@@ -69,8 +69,8 @@ export function useCleanAppPrompt() {
       })
       if (choice === null) return false
       try {
-        await window.ilustre-manutencao.cleanerPrepareClean(choice.filter((id) => !id.startsWith('app:')))
-        await window.ilustre-manutencao.cleanerCloseApps(
+        await window.ilustreManutencao.cleanerPrepareClean(choice.filter((id) => !id.startsWith('app:')))
+        await window.ilustreManutencao.cleanerCloseApps(
           choice.filter((id) => id.startsWith('app:')).map((id) => Number(id.slice(4)))
         )
       } catch {

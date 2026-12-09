@@ -36,8 +36,8 @@ export function EmptyFolderCleanerPage() {
   const [excludeInput, setExcludeInput] = useState('')
 
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onEmptyFoldersProgress) return
-    return window.ilustre-manutencao.onEmptyFoldersProgress((data) => {
+    if (!window.ilustreManutencao?.onEmptyFoldersProgress) return
+    return window.ilustreManutencao.onEmptyFoldersProgress((data) => {
       useEmptyFolderStore.getState().setProgress(data)
     })
   }, [])
@@ -45,7 +45,7 @@ export function EmptyFolderCleanerPage() {
   const selectedCount = store.selectedPaths.size
 
   const handleSelectDir = async () => {
-    const dir = await window.ilustre-manutencao?.emptyFoldersSelectDir?.()
+    const dir = await window.ilustreManutencao?.emptyFoldersSelectDir?.()
     if (dir) store.setDirectory(dir)
   }
 
@@ -54,7 +54,7 @@ export function EmptyFolderCleanerPage() {
     store.reset()
     store.setStatus('scanning')
     try {
-      const result = await window.ilustre-manutencao?.emptyFoldersScan?.({
+      const result = await window.ilustreManutencao?.emptyFoldersScan?.({
         directory: store.directory,
         maxDepth: store.maxDepth,
         excludePatterns: store.excludePatterns
@@ -72,7 +72,7 @@ export function EmptyFolderCleanerPage() {
   }
 
   const handleCancel = async () => {
-    await window.ilustre-manutencao?.emptyFoldersCancel?.()
+    await window.ilustreManutencao?.emptyFoldersCancel?.()
   }
 
   const handleDelete = async () => {
@@ -81,7 +81,7 @@ export function EmptyFolderCleanerPage() {
     store.setStatus('deleting')
     try {
       const paths = Array.from(deletingPaths)
-      const result = await window.ilustre-manutencao?.emptyFoldersDelete?.(paths, store.deleteMode)
+      const result = await window.ilustreManutencao?.emptyFoldersDelete?.(paths, store.deleteMode)
       if (result) {
         store.setDeleteResult(result)
         if (result.deleted > 0) {
@@ -422,7 +422,7 @@ export function EmptyFolderCleanerPage() {
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
-                        window.ilustre-manutencao?.emptyFoldersOpenLocation?.(folder.path)
+                        window.ilustreManutencao?.emptyFoldersOpenLocation?.(folder.path)
                       }}
                       className="shrink-0 text-zinc-600 hover:text-zinc-400"
                       title={t('openLocation')}

@@ -187,7 +187,7 @@ export function SchedulesPage() {
   useEffect(() => {
     let mounted = true
     const refresh = () =>
-      window.ilustre-manutencao
+      window.ilustreManutencao
         .scheduleRuntime()
         .then((value) => {
           if (mounted) setRuntime(value)
@@ -203,8 +203,8 @@ export function SchedulesPage() {
 
   const save = async (updated: ScheduleEntry[]) => {
     try {
-      await window.ilustre-manutencao.settingsSet({ schedules: updated })
-      const persisted = await window.ilustre-manutencao.settingsGet()
+      await window.ilustreManutencao.settingsSet({ schedules: updated })
+      const persisted = await window.ilustreManutencao.settingsGet()
       if (
         JSON.stringify(persisted.schedules.map(scheduleDefinition)) !==
         JSON.stringify(updated.map(scheduleDefinition))
@@ -222,10 +222,10 @@ export function SchedulesPage() {
   const ensureBackgroundMode = () => {
     if (!isPortable && !settings.runAtStartup) {
       updateSettings({ runAtStartup: true })
-      window.ilustre-manutencao?.settingsSet?.({ runAtStartup: true }).catch(() => {})
-      window.ilustre-manutencao?.applyStartup?.(true).catch(() => {
+      window.ilustreManutencao?.settingsSet?.({ runAtStartup: true }).catch(() => {})
+      window.ilustreManutencao?.applyStartup?.(true).catch(() => {
         updateSettings({ runAtStartup: false })
-        window.ilustre-manutencao?.settingsSet?.({ runAtStartup: false }).catch(() => {})
+        window.ilustreManutencao?.settingsSet?.({ runAtStartup: false }).catch(() => {})
         toast.error(t('failedEnableStartup'), {
           action: {
             label: t('failedEnableStartupAction'),
@@ -236,8 +236,8 @@ export function SchedulesPage() {
     }
     if (!settings.minimizeToTray) {
       updateSettings({ minimizeToTray: true })
-      window.ilustre-manutencao?.settingsSet?.({ minimizeToTray: true }).catch(() => {})
-      window.ilustre-manutencao?.applyTray?.(true)
+      window.ilustreManutencao?.settingsSet?.({ minimizeToTray: true }).catch(() => {})
+      window.ilustreManutencao?.applyTray?.(true)
     }
   }
 
@@ -444,7 +444,7 @@ export function SchedulesPage() {
         onConfirm={() => {
           const id = runId!
           setRunId(null)
-          void window.ilustre-manutencao
+          void window.ilustreManutencao
             .scheduleRunNow(id)
             .then((state) => {
               if (state) setRuntime((previous) => [...previous.filter((r) => r.id !== id), state])

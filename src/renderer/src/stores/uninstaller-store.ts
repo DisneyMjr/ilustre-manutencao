@@ -123,7 +123,7 @@ export const useUninstallerStore = create<UninstallerState>((set) => ({
   fetchSafetyRatings: async () => {
     set({ safetyLoading: true })
     try {
-      const result = await window.ilustre-manutencao.programSafetyFetch()
+      const result = await window.ilustreManutencao.programSafetyFetch()
       const ratings = Array.isArray(result?.ratings) ? result.ratings : []
       set({
         safetyRatings: Object.fromEntries(ratings.map((r) => [r.name, r])),
@@ -157,11 +157,11 @@ export const useUninstallerStore = create<UninstallerState>((set) => ({
 let _programSafetyListenerRegistered = false
 if (
   typeof window !== 'undefined' &&
-  window.ilustre-manutencao?.onProgramSafetyUpdated &&
+  window.ilustreManutencao?.onProgramSafetyUpdated &&
   !_programSafetyListenerRegistered
 ) {
   _programSafetyListenerRegistered = true
-  window.ilustre-manutencao.onProgramSafetyUpdated((result) => {
+  window.ilustreManutencao.onProgramSafetyUpdated((result) => {
     const ratings = Array.isArray(result?.ratings) ? result.ratings : []
     useUninstallerStore.setState({
       safetyRatings: Object.fromEntries(ratings.map((r) => [r.name, r])),

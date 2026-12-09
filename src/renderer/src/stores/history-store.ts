@@ -15,7 +15,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
 
   load: async () => {
     try {
-      const entries = await window.ilustre-manutencao.historyGet()
+      const entries = await window.ilustreManutencao.historyGet()
       set({ entries, loaded: true })
     } catch {
       set({ entries: [], loaded: true })
@@ -24,7 +24,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
 
   addEntry: async (entry) => {
     try {
-      await window.ilustre-manutencao.historyAdd(entry)
+      await window.ilustreManutencao.historyAdd(entry)
       set((s) => ({ entries: [entry, ...s.entries].slice(0, 100) }))
     } catch {
       // Silent fail
@@ -33,7 +33,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
 
   clear: async () => {
     try {
-      await window.ilustre-manutencao.historyClear()
+      await window.ilustreManutencao.historyClear()
       set({ entries: [] })
     } catch {
       // Silent fail
@@ -46,7 +46,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
 let _historyListenerRegistered = false
 if (!_historyListenerRegistered) {
   _historyListenerRegistered = true
-  window.ilustre-manutencao.onHistoryChanged(() => {
+  window.ilustreManutencao.onHistoryChanged(() => {
     useHistoryStore.getState().load()
   })
 }

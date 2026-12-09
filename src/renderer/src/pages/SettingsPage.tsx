@@ -31,7 +31,7 @@ export function SettingsPage() {
   const isLinked = !!settings.cloud.apiKey
 
   useEffect(() => {
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.settingsGet?.()
       .then(setSettings)
       .catch(() => {})
@@ -39,13 +39,13 @@ export function SettingsPage() {
 
   const save = (partial: Partial<typeof settings>) => {
     updateSettings(partial)
-    window.ilustre-manutencao?.settingsSet?.(partial).catch(() => {})
+    window.ilustreManutencao?.settingsSet?.(partial).catch(() => {})
   }
 
   const saveStartup = async (enabled: boolean) => {
     save({ runAtStartup: enabled })
     try {
-      await window.ilustre-manutencao?.applyStartup?.(enabled)
+      await window.ilustreManutencao?.applyStartup?.(enabled)
     } catch {
       // Revert the toggle — the OS rejected the change
       save({ runAtStartup: !enabled })
@@ -61,7 +61,7 @@ export function SettingsPage() {
 
   const saveTray = (enabled: boolean) => {
     save({ minimizeToTray: enabled })
-    window.ilustre-manutencao?.applyTray?.(enabled)
+    window.ilustreManutencao?.applyTray?.(enabled)
   }
 
   const addExclusion = () => {
@@ -252,7 +252,7 @@ export function SettingsPage() {
           <BackupFolderRow
             path={settings.backupPath}
             onPick={async () => {
-              const picked = await window.ilustre-manutencao?.settingsSelectBackupDir?.()
+              const picked = await window.ilustreManutencao?.settingsSelectBackupDir?.()
               if (picked) {
                 save({ backupPath: picked })
                 toast.success(t('backupFolderUpdatedToast', 'Backup folder updated'), {
@@ -264,7 +264,7 @@ export function SettingsPage() {
               }
             }}
             onOpen={() => {
-              window.ilustre-manutencao?.settingsOpenBackupDir?.().catch(() => {})
+              window.ilustreManutencao?.settingsOpenBackupDir?.().catch(() => {})
             }}
             onReset={() => save({ backupPath: '' })}
           />

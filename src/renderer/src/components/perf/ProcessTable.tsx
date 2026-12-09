@@ -45,7 +45,7 @@ export function ProcessTable() {
     if (!killTarget) return
     setKilling(true)
     try {
-      const result = await window.ilustre-manutencao.perfKillProcess(killTarget.pid, killTarget.birthToken || '')
+      const result = await window.ilustreManutencao.perfKillProcess(killTarget.pid, killTarget.birthToken || '')
       if (result.success) {
         toast.success(t('endProcessSuccessToast', { name: killTarget.name, pid: killTarget.pid }))
       } else {

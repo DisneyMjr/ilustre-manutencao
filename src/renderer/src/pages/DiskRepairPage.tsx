@@ -31,8 +31,8 @@ export function DiskRepairPage() {
 
   // Listen for disk repair progress events
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onDiskRepairProgress) return
-    return window.ilustre-manutencao.onDiskRepairProgress((data) => {
+    if (!window.ilustreManutencao?.onDiskRepairProgress) return
+    return window.ilustreManutencao.onDiskRepairProgress((data) => {
       const current = useDiskStore.getState()
       if (current.repairRunning && current.repairProgress?.tool === data.tool) {
         store.setRepairProgress(data)
@@ -52,7 +52,7 @@ export function DiskRepairPage() {
       message: t('startingSfc')
     })
     try {
-      const result = await window.ilustre-manutencao.diskRepairSfc('C')
+      const result = await window.ilustreManutencao.diskRepairSfc('C')
       store.setSfcResult(result)
       if (result.needsAdmin) {
         toast.error(t('adminRequiredToast'), { description: t('adminRequiredSfcDesc') })
@@ -82,7 +82,7 @@ export function DiskRepairPage() {
       message: t('startingDism')
     })
     try {
-      const result = await window.ilustre-manutencao.diskRepairDism()
+      const result = await window.ilustreManutencao.diskRepairDism()
       store.setDismResult(result)
       if (result.needsAdmin) {
         toast.error(t('adminRequiredToast'), { description: t('adminRequiredDismDesc') })
@@ -112,7 +112,7 @@ export function DiskRepairPage() {
       message: t('startingChkdsk')
     })
     try {
-      const result = await window.ilustre-manutencao.diskRepairChkdsk('C')
+      const result = await window.ilustreManutencao.diskRepairChkdsk('C')
       store.setChkdskResult(result)
       if (result.needsAdmin) {
         toast.error(t('adminRequiredToast'), { description: t('adminRequiredChkdskDesc') })

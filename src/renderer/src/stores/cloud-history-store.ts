@@ -14,7 +14,7 @@ export const useCloudHistoryStore = create<CloudHistoryState>((set) => ({
 
   load: async () => {
     try {
-      const entries = await window.ilustre-manutencao.cloudHistoryGet()
+      const entries = await window.ilustreManutencao.cloudHistoryGet()
       set({ entries, loaded: true })
     } catch {
       set({ entries: [], loaded: true })
@@ -23,7 +23,7 @@ export const useCloudHistoryStore = create<CloudHistoryState>((set) => ({
 
   clear: async () => {
     try {
-      await window.ilustre-manutencao.cloudHistoryClear()
+      await window.ilustreManutencao.cloudHistoryClear()
       set({ entries: [] })
     } catch {
       // Silent fail
@@ -36,7 +36,7 @@ export const useCloudHistoryStore = create<CloudHistoryState>((set) => ({
 let _cloudHistoryListenerRegistered = false
 if (!_cloudHistoryListenerRegistered) {
   _cloudHistoryListenerRegistered = true
-  window.ilustre-manutencao.onCloudHistoryChanged(() => {
+  window.ilustreManutencao.onCloudHistoryChanged(() => {
     useCloudHistoryStore.getState().load()
   })
 }

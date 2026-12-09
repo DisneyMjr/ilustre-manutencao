@@ -13,7 +13,7 @@ export function usePlatform(): PlatformInfo {
 export function usePlatformLoader(): PlatformInfo {
   const [info, setInfo] = useState<PlatformInfo>(defaultInfo)
   useEffect(() => {
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.platformInfo?.()
       .then(setInfo)
       .catch(() => {})

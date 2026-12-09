@@ -40,7 +40,7 @@ export function PerformanceMonitorPage() {
 
   useEffect(() => {
     let disposed = false
-    const current = createPerfSession(window.ilustre-manutencao, {
+    const current = createPerfSession(window.ilustreManutencao, {
       info: setSystemInfo,
       disks: setDiskHealth,
       snapshot: pushSnapshot,

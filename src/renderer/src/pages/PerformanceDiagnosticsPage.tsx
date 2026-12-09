@@ -82,7 +82,7 @@ export function PerformanceDiagnosticsPage() {
     )
   }, [])
   const open = useCallback(async (nextId: string) => {
-    const session = await window.ilustre-manutencao.diagnosticsGet(nextId)
+    const session = await window.ilustreManutencao.diagnosticsGet(nextId)
     setSelected(session)
     setPreview(null)
     setReviewing(false)
@@ -90,7 +90,7 @@ export function PerformanceDiagnosticsPage() {
     setShareProcesses(session.upload?.includeProcesses ?? false)
   }, [])
   const refresh = useCallback(async () => {
-    const status = await window.ilustre-manutencao.diagnosticsStatus()
+    const status = await window.ilustreManutencao.diagnosticsStatus()
     const previous = activeRef.current
     setRows(status.rows)
     setActive(status.activeId)
@@ -140,7 +140,7 @@ export function PerformanceDiagnosticsPage() {
     setAccessFailed(false)
     setCap(null)
     setPreview(null)
-    void window.ilustre-manutencao
+    void window.ilustreManutencao
       .diagnosticsCapabilities()
       .then((value) => {
         if (!disposed) setCap(value)
@@ -162,7 +162,7 @@ export function PerformanceDiagnosticsPage() {
     const timer = setInterval(() => {
       if (pending) return
       pending = true
-      void window.ilustre-manutencao
+      void window.ilustreManutencao
         .diagnosticsRefresh(id)
         .then((session) => {
           if (!disposed) {
@@ -197,8 +197,8 @@ export function PerformanceDiagnosticsPage() {
   }
   const prepare = async () => {
     if (!selected || !id) return
-    await window.ilustre-manutencao.diagnosticsEdit(id, selected)
-    setPreview(await window.ilustre-manutencao.diagnosticsPreview(id, shareProcesses))
+    await window.ilustreManutencao.diagnosticsEdit(id, selected)
+    setPreview(await window.ilustreManutencao.diagnosticsPreview(id, shareProcesses))
     setReviewing(true)
   }
 
@@ -286,7 +286,7 @@ export function PerformanceDiagnosticsPage() {
                     disabled={busy}
                     onClick={() =>
                       void run(async () => {
-                        await window.ilustre-manutencao.diagnosticsStop()
+                        await window.ilustreManutencao.diagnosticsStop()
                       })
                     }
                   >
@@ -330,7 +330,7 @@ export function PerformanceDiagnosticsPage() {
                     disabled={busy || !cap?.available}
                     onClick={() =>
                       void run(async () => {
-                        await window.ilustre-manutencao.diagnosticsStart(seconds, collectProcesses)
+                        await window.ilustreManutencao.diagnosticsStart(seconds, collectProcesses)
                       })
                     }
                   >
@@ -586,12 +586,12 @@ export function PerformanceDiagnosticsPage() {
                         }
                         setUploading(true)
                         try {
-                          adopt(await window.ilustre-manutencao.diagnosticsUpload(preview.token))
+                          adopt(await window.ilustreManutencao.diagnosticsUpload(preview.token))
                         } finally {
                           setUploading(false)
                           setPreview(null)
                           // A timeout can still leave a Cloud copy. Reload its reference so it can be retrieved or deleted.
-                          adopt(await window.ilustre-manutencao.diagnosticsGet(id!))
+                          adopt(await window.ilustreManutencao.diagnosticsGet(id!))
                         }
                       })
                     }
@@ -644,7 +644,7 @@ export function PerformanceDiagnosticsPage() {
                   className={button}
                   disabled={busy || uploading}
                   onClick={() =>
-                    void run(async () => adopt(await window.ilustre-manutencao.diagnosticsRefresh(id!)))
+                    void run(async () => adopt(await window.ilustreManutencao.diagnosticsRefresh(id!)))
                   }
                 >
                   {t('refreshReport')}
@@ -656,7 +656,7 @@ export function PerformanceDiagnosticsPage() {
                     onClick={() =>
                       void run(async () => {
                         setPreview(
-                          await window.ilustre-manutencao.diagnosticsPreview(
+                          await window.ilustreManutencao.diagnosticsPreview(
                             id!,
                             selected.upload!.includeProcesses
                           )
@@ -741,10 +741,10 @@ export function PerformanceDiagnosticsPage() {
           setConfirm(false)
           void run(async () => {
             if (!id || !selected) return
-            if (selected.upload && !cloudGone) await window.ilustre-manutencao.diagnosticsDeleteCloud(id)
+            if (selected.upload && !cloudGone) await window.ilustreManutencao.diagnosticsDeleteCloud(id)
             if (selected.pinned)
-              await window.ilustre-manutencao.diagnosticsEdit(id, { ...selected, pinned: false })
-            await window.ilustre-manutencao.diagnosticsRemove(id)
+              await window.ilustreManutencao.diagnosticsEdit(id, { ...selected, pinned: false })
+            await window.ilustreManutencao.diagnosticsRemove(id)
             newRecording()
           })
         }}

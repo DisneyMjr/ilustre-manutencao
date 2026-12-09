@@ -147,7 +147,7 @@ export function UninstallerPage() {
 
   // Listen for progress events
   useEffect(() => {
-    const cleanup = window.ilustre-manutencao.onUninstallerProgress((data: UninstallProgress) => {
+    const cleanup = window.ilustreManutencao.onUninstallerProgress((data: UninstallProgress) => {
       useUninstallerStore.getState().setProgress(data)
     })
     return () => {
@@ -188,7 +188,7 @@ export function UninstallerPage() {
     store.setExpandedItemId(null)
 
     try {
-      const result = await window.ilustre-manutencao.uninstallerList()
+      const result = await window.ilustreManutencao.uninstallerList()
       const s = useUninstallerStore.getState()
       s.setPrograms(result.programs)
       s.setHasLoaded(true)
@@ -217,7 +217,7 @@ export function UninstallerPage() {
     lastFailedProgramRef.current = program
 
     try {
-      const result = await window.ilustre-manutencao.uninstallerUninstall(program.id, {
+      const result = await window.ilustreManutencao.uninstallerUninstall(program.id, {
         dependencyWarningAcknowledged: getSharedComponentKind(program) !== null
       })
       const s = useUninstallerStore.getState()
@@ -285,7 +285,7 @@ export function UninstallerPage() {
 
     for (const program of toUninstall) {
       try {
-        const result = await window.ilustre-manutencao.uninstallerUninstall(program.id)
+        const result = await window.ilustreManutencao.uninstallerUninstall(program.id)
         const s = useUninstallerStore.getState()
 
         if (result.success) {
@@ -372,7 +372,7 @@ export function UninstallerPage() {
     uninstallStartRef.current = Date.now()
 
     try {
-      const result = await window.ilustre-manutencao.uninstallerForceRemove(program.id, {
+      const result = await window.ilustreManutencao.uninstallerForceRemove(program.id, {
         dependencyWarningAcknowledged: getSharedComponentKind(program) !== null
       })
       const s = useUninstallerStore.getState()

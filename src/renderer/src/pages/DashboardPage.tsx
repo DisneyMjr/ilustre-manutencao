@@ -77,38 +77,38 @@ const CLEANER_SCAN_FNS: {
 }[] = [
   {
     type: CleanerType.System,
-    scan: () => window.ilustre-manutencao.systemScan(),
-    clean: (ids) => window.ilustre-manutencao.systemClean(ids)
+    scan: () => window.ilustreManutencao.systemScan(),
+    clean: (ids) => window.ilustreManutencao.systemClean(ids)
   },
   {
     type: CleanerType.Browser,
-    scan: () => window.ilustre-manutencao.browserScan(),
-    clean: (ids) => window.ilustre-manutencao.browserClean(ids, true)
+    scan: () => window.ilustreManutencao.browserScan(),
+    clean: (ids) => window.ilustreManutencao.browserClean(ids, true)
   },
   {
     type: CleanerType.App,
-    scan: () => window.ilustre-manutencao.appScan(),
-    clean: (ids) => window.ilustre-manutencao.appClean(ids)
+    scan: () => window.ilustreManutencao.appScan(),
+    clean: (ids) => window.ilustreManutencao.appClean(ids)
   },
   {
     type: CleanerType.Gaming,
-    scan: () => window.ilustre-manutencao.gamingScan(),
-    clean: (ids) => window.ilustre-manutencao.gamingClean(ids)
+    scan: () => window.ilustreManutencao.gamingScan(),
+    clean: (ids) => window.ilustreManutencao.gamingClean(ids)
   },
   {
     type: CleanerType.RecycleBin,
-    scan: () => window.ilustre-manutencao.recycleBinScan(),
-    clean: () => window.ilustre-manutencao.recycleBinClean()
+    scan: () => window.ilustreManutencao.recycleBinScan(),
+    clean: () => window.ilustreManutencao.recycleBinClean()
   },
   {
     type: CleanerType.Environment,
-    scan: () => window.ilustre-manutencao.environmentScan(),
-    clean: (ids) => window.ilustre-manutencao.environmentClean(ids)
+    scan: () => window.ilustreManutencao.environmentScan(),
+    clean: (ids) => window.ilustreManutencao.environmentClean(ids)
   },
   {
     type: CleanerType.Database,
-    scan: () => window.ilustre-manutencao.databaseScan(),
-    clean: (ids) => window.ilustre-manutencao.databaseClean(ids)
+    scan: () => window.ilustreManutencao.databaseScan(),
+    clean: (ids) => window.ilustreManutencao.databaseClean(ids)
   }
 ]
 
@@ -130,7 +130,7 @@ export function DashboardPage() {
     saveInFlight.current = true
     setSaving(true)
     try {
-      await window.ilustre-manutencao.settingsSet({ dashboardView: next })
+      await window.ilustreManutencao.settingsSet({ dashboardView: next })
       updateSettings({ dashboardView: next })
     } catch {
       toast.error(t('simple.saveFailed'))
@@ -227,7 +227,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
 
   const refreshDrives = useCallback(() => {
     setDriveStatus('loading')
-    window.ilustre-manutencao
+    window.ilustreManutencao
       ?.diskDrives?.()
       .then((nextDrives) => {
         setDrives(nextDrives)
@@ -250,7 +250,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     startupLoadAttemptedRef.current = true
     const startupStore = useStartupStore.getState()
     startupStore.setLoading(true)
-    window.ilustre-manutencao
+    window.ilustreManutencao
       .startupList()
       .then((items) => startupStore.setItems(items))
       .catch(() => startupStore.setError(t('toastStartupCheckFailed')))
@@ -415,13 +415,13 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       const category = run.category('Registry')
       try {
         setPhaseLabel(t('phaseLabelScanningRegistry'))
-        const entries = await window.ilustre-manutencao.registryScan()
+        const entries = await window.ilustreManutencao.registryScan()
         category.itemsFound = entries.length
         category.skipped = entries.length
         const selectedIds = entries.filter((e) => e?.selected).map((e) => e.id)
         if (selectedIds.length === 0) return 0
         setPhaseLabel(t('phaseLabelFixingRegistry'))
-        const res = await run.mutate(() => window.ilustre-manutencao.registryFix(selectedIds))
+        const res = await run.mutate(() => window.ilustreManutencao.registryFix(selectedIds))
         category.itemsCleaned = res.fixed
         category.skipped -= res.fixed
         category.errors = Math.max(res.failed, res.failures.length)
@@ -444,7 +444,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       malwareStore.setActionResult(null)
       try {
         setPhaseLabel(t('phaseLabelScanningMalware'))
-        const result = await window.ilustre-manutencao.malwareScan()
+        const result = await window.ilustreManutencao.malwareScan()
         malwareStore.setScanResult(result)
         malwareStore.setThreats(result.threats)
         malwareStore.setActionResult(null)
@@ -462,7 +462,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
           details: t.details
         }))
         try {
-          const actionResult = await run.mutate(() => window.ilustre-manutencao.malwareQuarantine(paths, meta))
+          const actionResult = await run.mutate(() => window.ilustreManutencao.malwareQuarantine(paths, meta))
           category.itemsCleaned = actionResult.succeeded
           category.skipped -= actionResult.succeeded
           category.errors = Math.max(actionResult.failed, category.skipped)
@@ -495,7 +495,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runPrivacyCheck = useCallback(async (): Promise<{ score: number; issues: number }> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingPrivacy'))
-      const state = await window.ilustre-manutencao.privacyScan()
+      const state = await window.ilustreManutencao.privacyScan()
       return { score: state.score, issues: state.total - state.protected }
     } catch {
       toast.error(t('toastPrivacyCheckFailed'))
@@ -506,7 +506,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runStartupCheck = useCallback(async (): Promise<number> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingStartup'))
-      const items = await window.ilustre-manutencao.startupList()
+      const items = await window.ilustreManutencao.startupList()
       useStartupStore.getState().setItems(items)
       return items.filter((i) => i.enabled && i.impact === 'high').length
     } catch {
@@ -518,7 +518,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runSoftwareUpdateCheck = useCallback(async (): Promise<number> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingSoftwareUpdates'))
-      const result = await window.ilustre-manutencao.softwareUpdateCheck()
+      const result = await window.ilustreManutencao.softwareUpdateCheck()
       const updaterStore = useUpdaterStore.getState()
       updaterStore.setApps(result.apps)
       updaterStore.setUpToDate(result.upToDate)
@@ -538,14 +538,14 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       const category = run.category('Stale Drivers')
       try {
         setPhaseLabel(t('phaseLabelScanningDrivers'))
-        const scanResult = await window.ilustre-manutencao.driverScan()
+        const scanResult = await window.ilustreManutencao.driverScan()
         const stalePackages = scanResult.packages.filter((p) => !p.isCurrent && p.selected)
         category.itemsFound = stalePackages.length
         category.skipped = stalePackages.length
         if (stalePackages.length === 0) return { removed: 0, space: 0 }
         setPhaseLabel(t('phaseLabelRemovingStaleDrivers'))
         const cleanResult = await run.mutate(() =>
-          window.ilustre-manutencao.driverClean(stalePackages.map((p) => p.publishedName))
+          window.ilustreManutencao.driverClean(stalePackages.map((p) => p.publishedName))
         )
         category.itemsCleaned = cleanResult.removed
         category.spaceSaved = cleanResult.spaceRecovered

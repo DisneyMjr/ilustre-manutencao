@@ -102,8 +102,8 @@ export function DiskMaintenancePage() {
 
   // Listen for trim progress events
   useEffect(() => {
-    if (!window.ilustre-manutencao?.onDiskTrimProgress) return
-    return window.ilustre-manutencao.onDiskTrimProgress((data) => store.setProgress(data))
+    if (!window.ilustreManutencao?.onDiskTrimProgress) return
+    return window.ilustreManutencao.onDiskTrimProgress((data) => store.setProgress(data))
   }, [])
 
   // Initial load
@@ -116,7 +116,7 @@ export function DiskMaintenancePage() {
     store.setLoading(true)
     store.setError(null)
     try {
-      const list = await window.ilustre-manutencao.diskTrimList()
+      const list = await window.ilustreManutencao.diskTrimList()
       store.setDrives(list)
     } catch (err) {
       console.error('Failed to list trim drives:', err)
@@ -154,7 +154,7 @@ export function DiskMaintenancePage() {
       store.setRunState(id, 'running')
     }
     try {
-      const results = await window.ilustre-manutencao.diskTrimRun(selectableSelected)
+      const results = await window.ilustreManutencao.diskTrimRun(selectableSelected)
       let needsAdmin = false
       let throttled = 0
       let success = 0

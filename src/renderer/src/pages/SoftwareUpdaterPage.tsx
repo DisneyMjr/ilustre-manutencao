@@ -120,7 +120,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
 
   // Listen for progress events
   useEffect(() => {
-    const cleanup = window.ilustre-manutencao.onSoftwareUpdateProgress((data: UpdateProgress) => {
+    const cleanup = window.ilustreManutencao.onSoftwareUpdateProgress((data: UpdateProgress) => {
       useUpdaterStore.getState().setProgress(data)
     })
     return () => {
@@ -130,7 +130,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
 
   // Load persisted ignore list from settings, then auto-scan on first visit
   useEffect(() => {
-    window.ilustre-manutencao
+    window.ilustreManutencao
       .settingsGet()
       .then((settings) => {
         if (settings.ignoredSoftwareUpdates?.length) {
@@ -169,7 +169,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
     store.setUpdateResult(null)
 
     try {
-      const result = await window.ilustre-manutencao.softwareUpdateCheck()
+      const result = await window.ilustreManutencao.softwareUpdateCheck()
       const s = useUpdaterStore.getState()
       s.setApps(result.apps)
       s.setUpToDate(result.upToDate)
@@ -215,7 +215,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
     const items = appsToUpdate.map((a) => ({ id: a.id, source: a.source }))
 
     try {
-      const result = await window.ilustre-manutencao.softwareUpdateRun(items)
+      const result = await window.ilustreManutencao.softwareUpdateRun(items)
       const s = useUpdaterStore.getState()
       s.setUpdateResult(result)
       s.setProgress(null)
@@ -298,7 +298,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
       // Keep at least one manager enabled
       if (next.length === 0) return
       useSettingsStore.getState().updateSettings({ windowsPackageManagers: next })
-      await window.ilustre-manutencao.settingsSet({ windowsPackageManagers: next })
+      await window.ilustreManutencao.settingsSet({ windowsPackageManagers: next })
       handleCheck()
     },
     [handleCheck]

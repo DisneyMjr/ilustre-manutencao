@@ -132,7 +132,7 @@ function ContextMenuCleanerPageContent() {
 
   // Subscribe to apply-progress events from main.
   useEffect(() => {
-    const cleanup = window.ilustre-manutencao.onContextMenuApplyProgress((data) => {
+    const cleanup = window.ilustreManutencao.onContextMenuApplyProgress((data) => {
       useContextMenuStore.getState().setApplyProgress(data)
     })
     cleanupRef.current = cleanup
@@ -147,7 +147,7 @@ function ContextMenuCleanerPageContent() {
     store.setApplyResult(null)
     store.setError(null)
     try {
-      const result = await window.ilustre-manutencao.contextMenuScan()
+      const result = await window.ilustreManutencao.contextMenuScan()
       const sorted = [...(result.entries ?? [])].sort((a, b) => {
         if (a.source === b.source) return a.displayName.localeCompare(b.displayName)
         if (a.source === 'Unknown') return 1
@@ -166,7 +166,7 @@ function ContextMenuCleanerPageContent() {
 
   const handleScanCancel = useCallback(async () => {
     try {
-      await window.ilustre-manutencao.contextMenuScanCancel()
+      await window.ilustreManutencao.contextMenuScanCancel()
     } catch {
       /* ignore */
     }
@@ -253,7 +253,7 @@ function ContextMenuCleanerPageContent() {
       store.setApplyResult(null)
       store.setApplyProgress({ current: 0, total: reqs.length, currentLabel: t('applyingTitle') })
       try {
-        const result = await window.ilustre-manutencao.contextMenuApply(reqs)
+        const result = await window.ilustreManutencao.contextMenuApply(reqs)
         const s = useContextMenuStore.getState()
         s.setApplyResult(result)
         if (result.updates.length > 0) s.applyUpdates(result.updates)
@@ -629,7 +629,7 @@ function ContextMenuCleanerPageContent() {
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
           <span className="flex-1 text-zinc-300">{t('elevationPrompt')}</span>
           <button
-            onClick={() => window.ilustre-manutencao.elevationRelaunch?.().catch(() => {})}
+            onClick={() => window.ilustreManutencao.elevationRelaunch?.().catch(() => {})}
             className="rounded-md px-3 py-1 text-[11px] font-medium text-amber-400"
             style={{ background: 'rgba(245,158,11,0.10)' }}
           >
