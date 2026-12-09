@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "باز کردن Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "باز کردن Ilustre Manutenção",
   "quit": "خروج",
-  "scheduledTaskNotificationTitle": "Kudu - وظیفه زمان‌بندی‌شده",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - وظیفه زمان‌بندی‌شده",
   "scheduledTaskNotificationBody": "در حال اجرای «{{name}}»...",
-  "scanCompleteNotificationTitle": "Kudu - اسکن کامل شد",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - اسکن کامل شد",
   "scanCompleteNotificationBody": "{{itemCount}} مورد ({{sizeMB}} مگابایت) برای پاک‌سازی پیدا شد.",
   "scheduledScanName": "اسکن زمان‌بندی‌شده",
-  "rendererStartupFailureTitle": "Kudu راه‌اندازی نشد",
-  "rendererStartupFailureMessage": "Kudu نتوانست رابط خود را راه‌اندازی کند و باید بسته شود. هنگام گزارش این مشکل، لطفاً فایل گزارش نشان‌داده‌شده در زیر را پیوست کنید."
+  "rendererStartupFailureTitle": "Ilustre Manutenção راه‌اندازی نشد",
+  "rendererStartupFailureMessage": "Ilustre Manutenção نتوانست رابط خود را راه‌اندازی کند و باید بسته شود. هنگام گزارش این مشکل، لطفاً فایل گزارش نشان‌داده‌شده در زیر را پیوست کنید."
 }

@@ -162,11 +162,11 @@ export function ScheduleScope({
       return
     }
     const methods: Partial<Record<ScheduleTaskType, () => Promise<ScanResult[]>>> = {
-      'cleaner:system': () => window.kudu.systemScan(),
-      'cleaner:browsers': () => window.kudu.browserScan(),
-      'cleaner:apps': () => window.kudu.appScan(),
-      'cleaner:gaming': () => window.kudu.gamingScan(),
-      'cleaner:databases': () => window.kudu.databaseScan()
+      'cleaner:system': () => window.ilustre-manutencao.systemScan(),
+      'cleaner:browsers': () => window.ilustre-manutencao.browserScan(),
+      'cleaner:apps': () => window.ilustre-manutencao.appScan(),
+      'cleaner:gaming': () => window.ilustre-manutencao.gamingScan(),
+      'cleaner:databases': () => window.ilustre-manutencao.databaseScan()
     }
     const method = methods[task]
     if (!method) return

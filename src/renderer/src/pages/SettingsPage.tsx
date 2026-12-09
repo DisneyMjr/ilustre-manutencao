@@ -31,7 +31,7 @@ export function SettingsPage() {
   const isLinked = !!settings.cloud.apiKey
 
   useEffect(() => {
-    window.kudu
+    window.ilustre-manutencao
       ?.settingsGet?.()
       .then(setSettings)
       .catch(() => {})
@@ -39,13 +39,13 @@ export function SettingsPage() {
 
   const save = (partial: Partial<typeof settings>) => {
     updateSettings(partial)
-    window.kudu?.settingsSet?.(partial).catch(() => {})
+    window.ilustre-manutencao?.settingsSet?.(partial).catch(() => {})
   }
 
   const saveStartup = async (enabled: boolean) => {
     save({ runAtStartup: enabled })
     try {
-      await window.kudu?.applyStartup?.(enabled)
+      await window.ilustre-manutencao?.applyStartup?.(enabled)
     } catch {
       // Revert the toggle — the OS rejected the change
       save({ runAtStartup: !enabled })
@@ -53,7 +53,7 @@ export function SettingsPage() {
         description: t('startupSettingFailedDesc'),
         action: {
           label: t('startupSettingFailedAction'),
-          onClick: () => window.open('https://usekudu.com/help/startup-failed', '_blank')
+          onClick: () => window.open('https://agenciailustre.com.br/help/startup-failed', '_blank')
         }
       })
     }
@@ -61,7 +61,7 @@ export function SettingsPage() {
 
   const saveTray = (enabled: boolean) => {
     save({ minimizeToTray: enabled })
-    window.kudu?.applyTray?.(enabled)
+    window.ilustre-manutencao?.applyTray?.(enabled)
   }
 
   const addExclusion = () => {
@@ -141,7 +141,7 @@ export function SettingsPage() {
             <Row
               label={t('runAtStartupLabel')}
               desc={t('portableStartupDesc', {
-                defaultValue: 'Run at startup requires the installed version of Kudu.'
+                defaultValue: 'Run at startup requires the installed version of Ilustre Manutenção.'
               })}
             >
               <span className="text-[12px] text-zinc-500">
@@ -252,7 +252,7 @@ export function SettingsPage() {
           <BackupFolderRow
             path={settings.backupPath}
             onPick={async () => {
-              const picked = await window.kudu?.settingsSelectBackupDir?.()
+              const picked = await window.ilustre-manutencao?.settingsSelectBackupDir?.()
               if (picked) {
                 save({ backupPath: picked })
                 toast.success(t('backupFolderUpdatedToast', 'Backup folder updated'), {
@@ -264,7 +264,7 @@ export function SettingsPage() {
               }
             }}
             onOpen={() => {
-              window.kudu?.settingsOpenBackupDir?.().catch(() => {})
+              window.ilustre-manutencao?.settingsOpenBackupDir?.().catch(() => {})
             }}
             onReset={() => save({ backupPath: '' })}
           />
@@ -510,7 +510,7 @@ function BackupFolderRow({
   const isCustom = path.length > 0
   const displayPath = isCustom
     ? path
-    : t('backupFolderDefaultLabel', 'Default (Documents/Kudu Backups)')
+    : t('backupFolderDefaultLabel', 'Default (Documents/Ilustre Manutenção Backups)')
   return (
     <div className="space-y-3">
       <div>
@@ -520,7 +520,7 @@ function BackupFolderRow({
         <p className="mt-0.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
           {t(
             'backupFolderDesc',
-            'Where Kudu writes registry and shell-extension backups before making changes. Existing backups stay in their previous location when you switch folders.'
+            'Where Ilustre Manutenção writes registry and shell-extension backups before making changes. Existing backups stay in their previous location when you switch folders.'
           )}
         </p>
       </div>

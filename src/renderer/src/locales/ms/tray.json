@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Buka Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Buka Ilustre Manutenção",
   "quit": "Keluar",
-  "scheduledTaskNotificationTitle": "Kudu - Tugas Berjadual",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Tugas Berjadual",
   "scheduledTaskNotificationBody": "Menjalankan \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Imbasan Selesai",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Imbasan Selesai",
   "scanCompleteNotificationBody": "Menemui {{itemCount}} item ({{sizeMB}} MB) yang boleh dibersihkan.",
   "scheduledScanName": "Imbasan Berjadual",
-  "rendererStartupFailureTitle": "Kudu tidak dapat dimulakan",
-  "rendererStartupFailureMessage": "Kudu tidak dapat memulakan antara mukanya dan perlu ditutup. Sila sertakan fail log yang ditunjukkan di bawah semasa melaporkan masalah ini."
+  "rendererStartupFailureTitle": "Ilustre Manutenção tidak dapat dimulakan",
+  "rendererStartupFailureMessage": "Ilustre Manutenção tidak dapat memulakan antara mukanya dan perlu ditutup. Sila sertakan fail log yang ditunjukkan di bawah semasa melaporkan masalah ini."
 }

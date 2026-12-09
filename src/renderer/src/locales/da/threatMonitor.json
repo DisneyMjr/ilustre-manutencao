@@ -1,11 +1,11 @@
 {
   "pageTitle": "Trusselsmonitor",
   "pageDescription": "Overvågning i realtid af netværksforbindelser mod kendte trusselslister.",
-  "checkingConnection": "Kontrollerer forbindelse til Kudu Cloud…",
+  "checkingConnection": "Kontrollerer forbindelse til Ilustre Manutenção Cloud…",
   "cloudNotConfigured": {
-    "title": "Kudu Cloud Pro kræves",
-    "description": "Forbind denne enhed til Kudu Cloud Pro for at modtage den aktuelle sortliste over trusler og overvåge mistænkelig netværksaktivitet.",
-    "action": "Vis Kudu Cloud"
+    "title": "Ilustre Manutenção Cloud Pro kræves",
+    "description": "Forbind denne enhed til Ilustre Manutenção Cloud Pro for at modtage den aktuelle sortliste over trusler og overvåge mistænkelig netværksaktivitet.",
+    "action": "Vis Ilustre Manutenção Cloud"
   },
   "connectionError": {
     "title": "Cloud-forbindelsen kræver opmærksomhed",
@@ -13,7 +13,7 @@
     "action": "Gennemgå Cloud-forbindelse"
   },
   "planRequired": {
-    "title": "Kudu Cloud Pro kræves",
+    "title": "Ilustre Manutenção Cloud Pro kræves",
     "description": "Trusselsovervågning er en Pro-funktion. Opgrader dit Cloud-abonnement for at modtage den live sortliste over trusler på denne enhed.",
     "action": "Vis Cloud-abonnementer"
   },

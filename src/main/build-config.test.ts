@@ -9,7 +9,7 @@ import { computeArchToTargetNamesMap } from 'app-builder-lib/out/targets/targetF
 
 // Guards the packaging invariants that only show up once a user runs the
 // installer — nothing in the app's own code paths can catch a regression here.
-// See https://github.com/AdventDevInc/kudu/issues/264.
+// See https://github.com/DisneyMjr/ilustre-manutencao/issues/264.
 
 const CONFIG_PATH = path.resolve(__dirname, '..', '..', 'electron-builder.yml')
 const CONFIG = readFileSync(CONFIG_PATH, 'utf-8')
@@ -54,13 +54,13 @@ describe('electron-builder.yml', () => {
   })
 
   it('requests admin for the app executable', () => {
-    // Kudu edits HKLM, system directories and other machine-wide state, so the
+    // Ilustre Manutenção edits HKLM, system directories and other machine-wide state, so the
     // manifest asks for elevation rather than re-launching at runtime.
     expect(option('win', 'requestedExecutionLevel')).toBe('requireAdministrator')
   })
 
   it('installs per-machine whenever the app manifest requires admin', () => {
-    // requestedExecutionLevel is applied to Kudu.exe only; the NSIS installer
+    // requestedExecutionLevel is applied to IlustreManutencao.exe only; the NSIS installer
     // has a separate execution level derived from nsis.perMachine. If they
     // disagree, the installer runs unelevated and installs an auto-elevating
     // binary into user-writable %LOCALAPPDATA%\Programs — which both breaks the
@@ -80,7 +80,7 @@ describe('electron-builder.yml', () => {
 
   it('publishes a Windows portable artifact alongside NSIS', () => {
     expect(block('win').some((l) => l.includes('target: portable'))).toBe(true)
-    expect(option('portable', 'artifactName')).toBe('Kudu-Portable-${version}.${ext}')
+    expect(option('portable', 'artifactName')).toBe('IlustreManutencao-Portable-${version}.${ext}')
     expect(option('portable', 'requestExecutionLevel')).toBe('admin')
     expect((load(CONFIG) as any).afterAllArtifactBuild).toBe('scripts/build-portable-zip.js')
   })
@@ -88,12 +88,12 @@ describe('electron-builder.yml', () => {
   it('publishes a stable AppImage name for in-place Linux auto-update', () => {
     // Versioned AppImage basenames make electron-updater write a new file and
     // delete the old one, breaking desktop Exec= paths (#401).
-    expect(option('appImage', 'artifactName')).toBe('Kudu-${arch}.${ext}')
+    expect(option('appImage', 'artifactName')).toBe('Ilustre Manutenção-${arch}.${ext}')
     expect(option('appImage', 'artifactName')).not.toContain('${version}')
   })
 
   it('keeps versioned Linux deb artifact names', () => {
-    expect(option('deb', 'artifactName')).toBe('Kudu-${version}-${arch}.${ext}')
+    expect(option('deb', 'artifactName')).toBe('Ilustre Manutenção-${version}-${arch}.${ext}')
   })
 
   it('publishes Linux AppImage for x64 and arm64', () => {

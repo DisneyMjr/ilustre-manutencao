@@ -1,14 +1,14 @@
 import { create } from 'zustand'
-import type { KuduSettings } from '@shared/types'
+import type { Ilustre ManutençãoSettings } from '@shared/types'
 
 interface SettingsState {
-  settings: KuduSettings
+  settings: Ilustre ManutençãoSettings
   loaded: boolean
-  setSettings: (settings: KuduSettings) => void
-  updateSettings: (partial: Partial<KuduSettings>) => void
+  setSettings: (settings: Ilustre ManutençãoSettings) => void
+  updateSettings: (partial: Partial<Ilustre ManutençãoSettings>) => void
 }
 
-export const defaultSettings: KuduSettings = {
+export const defaultSettings: Ilustre ManutençãoSettings = {
   theme: 'system',
   dashboardView: 'simple',
   language: 'en',
@@ -98,7 +98,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
 
 /** Re-fetch settings from main process into the store */
 export function refreshSettings(): void {
-  window.kudu
+  window.ilustre-manutencao
     ?.settingsGet?.()
     .then((settings) => {
       useSettingsStore.getState().setSettings(settings)
@@ -108,6 +108,6 @@ export function refreshSettings(): void {
 
 // Hydrate settings eagerly so pages that depend on them (e.g. ThreatMonitorPage)
 // don't see stale defaults before the user visits Settings.
-if (typeof window !== 'undefined' && window.kudu) {
+if (typeof window !== 'undefined' && window.ilustre-manutencao) {
   refreshSettings()
 }

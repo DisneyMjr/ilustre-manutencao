@@ -10,7 +10,7 @@ PASS=0
 FAIL=0
 
 # On Linux CI the SUID sandbox helper is not configured. Deliberately omit
-# Ozone/GPU flags: Kudu must select headless mode itself without a display.
+# Ozone/GPU flags: Ilustre Manutenção must select headless mode itself without a display.
 if [[ "${OSTYPE:-}" == linux* ]]; then
   unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET
   ELECTRON="npx electron . --no-sandbox --cli"
@@ -109,7 +109,7 @@ echo ""
 echo "--- --version ---"
 run_cli --version
 assert_exit "version exits 0" 0
-assert_contains "version output" "Kudu v"
+assert_contains "version output" "Ilustre Manutenção v"
 
 # 3. Unknown command → exit 6
 echo ""

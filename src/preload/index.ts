@@ -31,7 +31,7 @@ import type {
   StartupBootTrace,
   DiskNode,
   DriveInfo,
-  KuduSettings,
+  Ilustre ManutençãoSettings,
   BloatwareApp,
   ScanHistoryEntry,
   DeletionLogPage,
@@ -387,8 +387,8 @@ const api = {
   onboardingSet: (value: boolean): Promise<void> => ipcRenderer.invoke(IPC.ONBOARDING_SET, value),
 
   // Settings
-  settingsGet: (): Promise<KuduSettings> => ipcRenderer.invoke(IPC.SETTINGS_GET),
-  settingsSet: (settings: Partial<KuduSettings>): Promise<void> =>
+  settingsGet: (): Promise<Ilustre ManutençãoSettings> => ipcRenderer.invoke(IPC.SETTINGS_GET),
+  settingsSet: (settings: Partial<Ilustre ManutençãoSettings>): Promise<void> =>
     ipcRenderer.invoke(IPC.SETTINGS_SET, settings),
   settingsSelectBackupDir: (): Promise<string | null> =>
     ipcRenderer.invoke(IPC.SETTINGS_SELECT_BACKUP_DIR),
@@ -907,6 +907,6 @@ const api = {
   }
 }
 
-export type KuduAPI = typeof api
+export type Ilustre ManutençãoAPI = typeof api
 
-contextBridge.exposeInMainWorld('kudu', api)
+contextBridge.exposeInMainWorld('ilustre-manutencao', api)

@@ -25,11 +25,11 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { cn } from '@/lib/utils'
 import { useSettingsStore } from '@/stores/settings-store'
 import { usePlatform } from '@/hooks/usePlatform'
-import type { KuduSettings } from '@shared/types'
+import type { Ilustre ManutençãoSettings } from '@shared/types'
 
-const CLOUD_DASHBOARD_URL = 'https://cloud.usekudu.com'
-const CLOUD_BILLING_URL = 'https://cloud.usekudu.com/organisation/billing'
-const CLOUD_SIGNUP_URL = 'https://cloud.usekudu.com'
+const CLOUD_DASHBOARD_URL = 'https://agenciailustre.com.br'
+const CLOUD_BILLING_URL = 'https://agenciailustre.com.br/organisation/billing'
+const CLOUD_SIGNUP_URL = 'https://agenciailustre.com.br'
 
 function isSubscriptionError(error: string | null | undefined): boolean {
   const value = error?.toLowerCase() ?? ''
@@ -88,14 +88,14 @@ export function CloudPage() {
   const isLinked = !!settings.cloud.apiKey
 
   const refreshCloudStatus = useCallback(() => {
-    window.kudu
+    window.ilustre-manutencao
       ?.cloudGetStatus?.()
       .then(setCloudStatus)
       .catch(() => {})
   }, [])
 
   useEffect(() => {
-    window.kudu
+    window.ilustre-manutencao
       ?.settingsGet?.()
       .then(setSettings)
       .catch(() => {})
@@ -114,7 +114,7 @@ export function CloudPage() {
 
   useEffect(() => {
     if (cloudStatus?.status !== 'connected') return
-    window.kudu
+    window.ilustre-manutencao
       ?.cveFetch?.({ page: 1 })
       .then((r) => setCveSummary({ total: r.total, librarySize: r.librarySize, ...r.summary }))
       .catch(() => {})
@@ -124,11 +124,11 @@ export function CloudPage() {
     if (!cloudApiKey.trim() || cloudApiKey.length < 10) return
     setCloudLinking(true)
     try {
-      const result = await window.kudu?.cloudLink?.(cloudApiKey.trim())
+      const result = await window.ilustre-manutencao?.cloudLink?.(cloudApiKey.trim())
       if (result?.success) {
         setCloudApiKey('')
         toast.success(t('deviceLinkedToast'))
-        const fresh = await window.kudu?.settingsGet?.()
+        const fresh = await window.ilustre-manutencao?.settingsGet?.()
         if (fresh) setSettings(fresh)
       } else {
         toast.error(t('linkFailedToast'), {
@@ -144,9 +144,9 @@ export function CloudPage() {
   const handleCloudUnlink = async () => {
     setCloudUnlinking(true)
     try {
-      await window.kudu?.cloudUnlink?.()
+      await window.ilustre-manutencao?.cloudUnlink?.()
       toast.success(t('deviceUnlinkedToast'))
-      const fresh = await window.kudu?.settingsGet?.()
+      const fresh = await window.ilustre-manutencao?.settingsGet?.()
       if (fresh) setSettings(fresh)
     } catch {
       toast.error(t('unlinkFailedToast'))
@@ -157,7 +157,7 @@ export function CloudPage() {
   const handleCloudReconnect = async () => {
     setCloudReconnecting(true)
     try {
-      await window.kudu?.cloudReconnect?.()
+      await window.ilustre-manutencao?.cloudReconnect?.()
       refreshCloudStatus()
     } catch {
       toast.error(t('reconnectFailedToast'), { description: t('reconnectFailedDesc') })
@@ -167,7 +167,7 @@ export function CloudPage() {
 
   const save = (partial: Partial<typeof settings>) => {
     updateSettings(partial)
-    window.kudu?.settingsSet?.(partial).catch(() => {})
+    window.ilustre-manutencao?.settingsSet?.(partial).catch(() => {})
   }
 
   const selectStyle = 'rounded-lg px-3 py-1.5 text-[13px] text-zinc-400 outline-none'
@@ -661,7 +661,7 @@ function LinkedCloudSettings({
   onSave
 }: {
   t: TFunction<'cloud'>
-  settings: KuduSettings
+  settings: Ilustre ManutençãoSettings
   cloudStatus: {
     status: string
     maskedApiKey: string | null
@@ -694,7 +694,7 @@ function LinkedCloudSettings({
   selectBorder: React.CSSProperties
   onReconnect: () => void
   onUnlink: () => void
-  onSave: (partial: Partial<KuduSettings>) => void
+  onSave: (partial: Partial<Ilustre ManutençãoSettings>) => void
 }) {
   const subscriptionRequired = isSubscriptionError(cloudStatus?.error)
 

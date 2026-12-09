@@ -5,8 +5,8 @@
   "refetchButton": "Обновить",
   "cloudNotConfigured": {
     "title": "Требуется Cloud Agent",
-    "description": "Сканирование CVE требует Kudu Cloud Pro. Подключите это устройство, чтобы проверить установленное программное обеспечение по актуальным рекомендациям безопасности.",
-    "action": "Открыть Kudu Cloud"
+    "description": "Сканирование CVE требует Ilustre Manutenção Cloud Pro. Подключите это устройство, чтобы проверить установленное программное обеспечение по актуальным рекомендациям безопасности.",
+    "action": "Открыть Ilustre Manutenção Cloud"
   },
   "cloudNotConnected": {
     "title": "Cloud Agent не подключен",
@@ -18,7 +18,7 @@
     "action": "Проверить подключение Cloud"
   },
   "planRequired": {
-    "title": "Требуется Kudu Cloud Pro",
+    "title": "Требуется Ilustre Manutenção Cloud Pro",
     "description": "Мониторинг уязвимостей — это функция Pro. Обновите свой тарифный план Cloud, чтобы сканировать установленное программное обеспечение по актуальной базе CVE.",
     "action": "Просмотреть тарифы Cloud"
   },

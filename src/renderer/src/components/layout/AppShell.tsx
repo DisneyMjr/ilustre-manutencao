@@ -112,7 +112,7 @@ function AppearanceMenu() {
 
   const selectTheme = (nextTheme: ThemeMode) => {
     updateSettings({ theme: nextTheme })
-    window.kudu?.settingsSet?.({ theme: nextTheme }).catch(() => {})
+    window.ilustre-manutencao?.settingsSet?.({ theme: nextTheme }).catch(() => {})
     setOpen(false)
   }
 

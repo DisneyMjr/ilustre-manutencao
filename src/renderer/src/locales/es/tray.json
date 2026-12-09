@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Abrir Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Abrir Ilustre Manutenção",
   "quit": "Salir",
-  "scheduledTaskNotificationTitle": "Kudu - Tarea programada",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Tarea programada",
   "scheduledTaskNotificationBody": "Ejecutando \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Análisis completado",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Análisis completado",
   "scanCompleteNotificationBody": "Se encontraron {{itemCount}} elementos ({{sizeMB}} MB) que se pueden limpiar.",
   "scheduledScanName": "Análisis programado",
-  "rendererStartupFailureTitle": "Kudu no pudo iniciarse",
-  "rendererStartupFailureMessage": "Kudu no pudo iniciar su interfaz y debe cerrarse. Incluye el archivo de registro que se indica a continuación al informar de este problema."
+  "rendererStartupFailureTitle": "Ilustre Manutenção no pudo iniciarse",
+  "rendererStartupFailureMessage": "Ilustre Manutenção no pudo iniciar su interfaz y debe cerrarse. Incluye el archivo de registro que se indica a continuación al informar de este problema."
 }

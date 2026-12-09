@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Kudu megnyitása",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Ilustre Manutenção megnyitása",
   "quit": "Kilépés",
-  "scheduledTaskNotificationTitle": "Kudu - Ütemezett feladat",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Ütemezett feladat",
   "scheduledTaskNotificationBody": "\"{{name}}\" futtatása...",
-  "scanCompleteNotificationTitle": "Kudu - Vizsgálat befejezve",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Vizsgálat befejezve",
   "scanCompleteNotificationBody": "{{itemCount}} tisztítható elem található ({{sizeMB}} MB).",
   "scheduledScanName": "Ütemezett vizsgálat",
-  "rendererStartupFailureTitle": "A Kudu nem tudott elindulni",
-  "rendererStartupFailureMessage": "A Kudu nem tudta elindítani a felületét, és be kell zárnia. A probléma jelentésekor mellékelje az alább megadott naplófájlt."
+  "rendererStartupFailureTitle": "A Ilustre Manutenção nem tudott elindulni",
+  "rendererStartupFailureMessage": "A Ilustre Manutenção nem tudta elindítani a felületét, és be kell zárnia. A probléma jelentésekor mellékelje az alább megadott naplófájlt."
 }

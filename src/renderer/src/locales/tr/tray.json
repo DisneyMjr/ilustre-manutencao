@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Kudu'yu Aç",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Ilustre Manutenção'yu Aç",
   "quit": "Çıkış",
-  "scheduledTaskNotificationTitle": "Kudu - Zamanlanmış Görev",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Zamanlanmış Görev",
   "scheduledTaskNotificationBody": "\"{{name}}\" çalıştırılıyor...",
-  "scanCompleteNotificationTitle": "Kudu - Tarama Tamamlandı",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Tarama Tamamlandı",
   "scanCompleteNotificationBody": "Temizlenebilecek {{itemCount}} öğe ({{sizeMB}} MB) bulundu.",
   "scheduledScanName": "Zamanlanmış Tarama",
-  "rendererStartupFailureTitle": "Kudu başlatılamadı",
-  "rendererStartupFailureMessage": "Kudu arayüzünü başlatamadı ve kapatılması gerekiyor. Bu sorunu bildirirken lütfen aşağıda gösterilen günlük dosyasını ekleyin."
+  "rendererStartupFailureTitle": "Ilustre Manutenção başlatılamadı",
+  "rendererStartupFailureMessage": "Ilustre Manutenção arayüzünü başlatamadı ve kapatılması gerekiyor. Bu sorunu bildirirken lütfen aşağıda gösterilen günlük dosyasını ekleyin."
 }

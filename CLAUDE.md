@@ -1,4 +1,4 @@
-# Kudu
+# Ilustre Manutenção
 
 A modern, open-source system cleaner for Windows, macOS, and Linux built with Electron.
 

@@ -41,7 +41,7 @@ describe.each(platforms)('Chrome channels on $name', ({ name, paths, stable, cha
   it('discovers profile caches and preserves offline site storage in every channel', async () => {
     const config = paths().browserPaths()
     const browsers = chromiumBrowsers(config)
-    const fixture = await mkdtemp(join(tmpdir(), 'kudu-chrome-'))
+    const fixture = await mkdtemp(join(tmpdir(), 'ilustre-manutencao-chrome-'))
     fixtures.push(fixture)
     const labels = ['Chrome', 'Chrome Beta', 'Chrome Dev', 'Chrome Canary']
     for (const [index, suffix] of [stable, ...channels].entries()) {

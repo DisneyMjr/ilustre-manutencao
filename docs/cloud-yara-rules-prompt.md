@@ -2,7 +2,7 @@
 
 ## Context
 
-Kudu is a desktop system cleaner (Electron) with a malware scanner. The desktop client now has a WASM-based YARA engine (`libyara-wasm`) that scans files against YARA rules. **Rules are NOT shipped with the app** — they come exclusively from the Kudu cloud backend. The client caches rules to disk and periodically pulls updates.
+Ilustre Manutenção is a desktop system cleaner (Electron) with a malware scanner. The desktop client now has a WASM-based YARA engine (`libyara-wasm`) that scans files against YARA rules. **Rules are NOT shipped with the app** — they come exclusively from the Ilustre Manutenção cloud backend. The client caches rules to disk and periodically pulls updates.
 
 Your job is to build:
 
@@ -20,7 +20,7 @@ Your job is to build:
 **Request headers the client sends:**
 ```
 Accept: application/json
-X-Kudu-Rules-Version: 1.0.0    (the version the client currently has cached; omitted on first fetch)
+X-Ilustre-Rules-Version: 1.0.0    (the version the client currently has cached; omitted on first fetch)
 ```
 
 **Response when client is up to date (version matches):**
@@ -66,7 +66,7 @@ If the hash doesn't match, the client rejects the entire bundle.
 
 When you publish new rules, also send a command to connected clients:
 ```json
-{ "type": "update-yara-rules", "requestId": "<uuid>", "url": "https://cloud.usekudu.com/api/yara-rules" }
+{ "type": "update-yara-rules", "requestId": "<uuid>", "url": "https://agenciailustre.com.br/api/yara-rules" }
 ```
 
 This triggers an immediate fetch+cache on the client. The client also pulls on its own every 6 hours regardless.
@@ -75,7 +75,7 @@ This triggers an immediate fetch+cache on the client. The client also pulls on i
 
 ## Part 2: YARA Rules to Generate
 
-### How a YARA rule must be structured for Kudu
+### How a YARA rule must be structured for Ilustre Manutenção
 
 Every rule MUST have these `meta` fields:
 - `detectionName` (string) — the detection label shown to the user, e.g. `"CoinMiner.XMRig"`
@@ -155,7 +155,7 @@ rule Suspicious_FakeSvchost
 
 ### Existing detections to translate
 
-These are the hardcoded patterns currently in the Kudu client. Convert every single one into a YARA rule. Keep the exact same `detectionName`, `severity`, and `details` values:
+These are the hardcoded patterns currently in the Ilustre Manutenção client. Convert every single one into a YARA rule. Keep the exact same `detectionName`, `severity`, and `details` values:
 
 **Crypto miners (miners.yar):**
 - `/xmrig/i` → CoinMiner.XMRig, critical
@@ -344,7 +344,7 @@ On first deploy, seed the database with all the rules listed above (translated f
 
 ## Summary of what to build
 
-1. **`GET /api/yara-rules`** endpoint — serves the bundle, supports `X-Kudu-Rules-Version` for 304, computes and includes `sha256`
+1. **`GET /api/yara-rules`** endpoint — serves the bundle, supports `X-Ilustre-Rules-Version` for 304, computes and includes `sha256`
 2. **Database tables** — `yara_rule_files`, `yara_rule_versions`, `yara_rule_version_files`
 3. **Admin CRUD API** — for managing rule files and publishing versions
 4. **Seed data** — all rules translated from the patterns above, version 1.0.0

@@ -39,8 +39,8 @@ if (process.argv[2] === '--native') {
     db.close()
   }
   const scanner = packagedRequire('@litko/yara-x').create()
-  scanner.addRuleSource('rule PackagedSmoke { strings: $a = "kudu_package_probe" condition: $a }')
-  assert.equal(scanner.scan(Buffer.from('kudu_package_probe'))[0]?.ruleIdentifier, 'PackagedSmoke')
+  scanner.addRuleSource('rule PackagedSmoke { strings: $a = "ilustre-manutencao_package_probe" condition: $a }')
+  assert.equal(scanner.scan(Buffer.from('ilustre-manutencao_package_probe'))[0]?.ruleIdentifier, 'PackagedSmoke')
   assert.equal(scanner.scan(Buffer.from('clean data')).length, 0)
   console.log('Packaged resources, SQLite, and YARA passed')
 } else {
@@ -58,7 +58,7 @@ async function runPackagedSmoke() {
   for (const file of ['app.asar', 'icon.ico', 'icon.png']) {
     assert(existsSync(path.join(resources, file)), `Packaged resource missing: ${file}`)
   }
-  const temporary = mkdtempSync(path.join(tmpdir(), 'kudu-package-smoke-'))
+  const temporary = mkdtempSync(path.join(tmpdir(), 'ilustre-manutencao-package-smoke-'))
   const env = { ...process.env }
   delete env.ELECTRON_RUN_AS_NODE
   delete env.ELECTRON_NO_ASAR
@@ -94,23 +94,23 @@ async function runPackagedSmoke() {
       })
     )
     // Linux CI lacks a configured sandbox helper. Omit Ozone/GPU flags so
-    // this exercises Kudu's automatic headless bootstrap in packaged builds.
+    // this exercises Ilustre Manutenção's automatic headless bootstrap in packaged builds.
     const flags = process.platform === 'linux' ? ['--no-sandbox'] : []
     // Keep all CLI state in a disposable directory, including on developer machines.
-    const cli = (...args) => run([...flags, `--kudu-data-dir=${temporary}`, '--cli', ...args])
-    assert.match(cli('--version'), /Kudu v\d+\.\d+\.\d+/)
+    const cli = (...args) => run([...flags, `--ilustre-manutencao-data-dir=${temporary}`, '--cli', ...args])
+    assert.match(cli('--version'), /Ilustre Manutenção v\d+\.\d+\.\d+/)
     assert.match(cli('--help'), /usage/i)
     JSON.parse(cli('config', '--json', 'get'))
     JSON.parse(cli('history', '--json', 'list'))
     const invalid = run(
-      [...flags, `--kudu-data-dir=${temporary}`, '--cli', '--json', 'bogus-command-12345'],
+      [...flags, `--ilustre-manutencao-data-dir=${temporary}`, '--cli', '--json', 'bogus-command-12345'],
       {},
       6
     )
     assert.equal(typeof JSON.parse(invalid).error, 'string')
     // A deliberately invalid key exits before starting cloud/network activity.
     assert.match(
-      run([...flags, `--kudu-data-dir=${temporary}`, '--daemon', '--api-key', 'x'], {}, 1),
+      run([...flags, `--ilustre-manutencao-data-dir=${temporary}`, '--daemon', '--api-key', 'x'], {}, 1),
       /API key must be between 10 and 200 characters/
     )
     console.log('Packaged CLI smoke tests passed')

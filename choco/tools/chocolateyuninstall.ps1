@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
-$packageName = 'usekudu'
-$softwareName = 'Kudu*'
+$packageName = 'ilustre-manutencao'
+$softwareName = 'Ilustre Manutenção*'
 
 [array]$key = Get-UninstallRegistryKey -SoftwareName $softwareName
 

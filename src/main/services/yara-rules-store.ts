@@ -50,7 +50,7 @@ let _dataDir: string | null = null
 
 function getDataDir(): string {
   if (!_dataDir) {
-    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'Kudu-Dev')
+    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'IlustreManutencao-Dev')
   }
   return _dataDir
 }
@@ -179,7 +179,7 @@ export function computeBundleHash(rules: YaraRuleFile[]): string {
 
 /**
  * Fetch YARA rules from a URL, validate integrity, and cache to disk.
- * Sends X-Kudu-Rules-Version header so the server can return 304 if current.
+ * Sends X-Ilustre-Rules-Version header so the server can return 304 if current.
  */
 export async function fetchAndCacheRules(url: string): Promise<{
   success: boolean
@@ -194,7 +194,7 @@ export async function fetchAndCacheRules(url: string): Promise<{
     try {
       const meta = getRulesMetadata()
       const headers: Record<string, string> = { Accept: 'application/json' }
-      if (meta) headers['X-Kudu-Rules-Version'] = meta.version
+      if (meta) headers['X-Ilustre-Rules-Version'] = meta.version
 
       // Disable redirects to prevent SSRF bypass (a public URL could 30x to loopback)
       const response = await fetch(url, { signal: controller.signal, headers, redirect: 'error' })
@@ -307,7 +307,7 @@ let _onRulesUpdated: (() => void) | null = null
 
 /**
  * Start periodic checks for new YARA rules from the cloud.
- * @param serverUrl  Base URL of the Kudu cloud server
+ * @param serverUrl  Base URL of the Ilustre Manutenção cloud server
  * @param onUpdated  Callback fired when new rules are downloaded (so the engine can reload)
  * @param intervalMs How often to check (default: 6 hours)
  */

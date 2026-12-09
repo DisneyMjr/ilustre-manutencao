@@ -49,9 +49,9 @@ export function Onboarding({ onComplete }: OnboardingProps) {
       if (settings.scheduledClean) {
         settingsPayload.schedule = { enabled: true, frequency: 'weekly', day: 1, hour: 9 }
       }
-      await window.kudu?.settingsSet?.(settingsPayload)
-      if (!isPortable) await window.kudu?.applyStartup?.(settings.runAtStartup).catch(() => {})
-      window.kudu?.applyTray?.(settings.minimizeToTray)
+      await window.ilustre-manutencao?.settingsSet?.(settingsPayload)
+      if (!isPortable) await window.ilustre-manutencao?.applyStartup?.(settings.runAtStartup).catch(() => {})
+      window.ilustre-manutencao?.applyTray?.(settings.minimizeToTray)
     } catch {
       // Best-effort
     }
@@ -131,7 +131,7 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
   const handleSelect = (code: string) => {
     setSelected(code)
     i18next.changeLanguage(code)
-    window.kudu?.settingsSet?.({ language: code }).catch(() => {})
+    window.ilustre-manutencao?.settingsSet?.({ language: code }).catch(() => {})
   }
 
   return (

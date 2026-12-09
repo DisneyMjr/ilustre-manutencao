@@ -21,7 +21,7 @@ let root: string
 let variables: Record<string, string>
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'kudu-media-rules-'))
+  root = await mkdtemp(join(tmpdir(), 'ilustre-manutencao-media-rules-'))
   state.exclusions = []
   variables = {
     HOME: root,

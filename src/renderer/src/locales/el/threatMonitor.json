@@ -1,11 +1,11 @@
 {
   "pageTitle": "Παρακολούθηση απειλών",
   "pageDescription": "Παρακολούθηση συνδέσεων δικτύου σε πραγματικό χρόνο σε σχέση με γνωστές λίστες απειλών.",
-  "checkingConnection": "Έλεγχος σύνδεσης Kudu Cloud…",
+  "checkingConnection": "Έλεγχος σύνδεσης Ilustre Manutenção Cloud…",
   "cloudNotConfigured": {
-    "title": "Απαιτείται Kudu Cloud Pro",
-    "description": "Συνδέστε αυτή τη συσκευή στο Kudu Cloud Pro για να λαμβάνει την τρέχουσα μαύρη λίστα απειλών και να παρακολουθεί ύποπτη δραστηριότητα δικτύου.",
-    "action": "Προβολή Kudu Cloud"
+    "title": "Απαιτείται Ilustre Manutenção Cloud Pro",
+    "description": "Συνδέστε αυτή τη συσκευή στο Ilustre Manutenção Cloud Pro για να λαμβάνει την τρέχουσα μαύρη λίστα απειλών και να παρακολουθεί ύποπτη δραστηριότητα δικτύου.",
+    "action": "Προβολή Ilustre Manutenção Cloud"
   },
   "connectionError": {
     "title": "Η σύνδεση Cloud χρειάζεται προσοχή",
@@ -13,7 +13,7 @@
     "action": "Έλεγχος σύνδεσης Cloud"
   },
   "planRequired": {
-    "title": "Απαιτείται Kudu Cloud Pro",
+    "title": "Απαιτείται Ilustre Manutenção Cloud Pro",
     "description": "Η παρακολούθηση απειλών είναι λειτουργία Pro. Αναβαθμίστε το πρόγραμμα Cloud για να λαμβάνετε τη ζωντανή μαύρη λίστα απειλών σε αυτή τη συσκευή.",
     "action": "Προβολή προγραμμάτων Cloud"
   },

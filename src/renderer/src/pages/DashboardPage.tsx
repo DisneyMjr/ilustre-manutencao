@@ -77,38 +77,38 @@ const CLEANER_SCAN_FNS: {
 }[] = [
   {
     type: CleanerType.System,
-    scan: () => window.kudu.systemScan(),
-    clean: (ids) => window.kudu.systemClean(ids)
+    scan: () => window.ilustre-manutencao.systemScan(),
+    clean: (ids) => window.ilustre-manutencao.systemClean(ids)
   },
   {
     type: CleanerType.Browser,
-    scan: () => window.kudu.browserScan(),
-    clean: (ids) => window.kudu.browserClean(ids, true)
+    scan: () => window.ilustre-manutencao.browserScan(),
+    clean: (ids) => window.ilustre-manutencao.browserClean(ids, true)
   },
   {
     type: CleanerType.App,
-    scan: () => window.kudu.appScan(),
-    clean: (ids) => window.kudu.appClean(ids)
+    scan: () => window.ilustre-manutencao.appScan(),
+    clean: (ids) => window.ilustre-manutencao.appClean(ids)
   },
   {
     type: CleanerType.Gaming,
-    scan: () => window.kudu.gamingScan(),
-    clean: (ids) => window.kudu.gamingClean(ids)
+    scan: () => window.ilustre-manutencao.gamingScan(),
+    clean: (ids) => window.ilustre-manutencao.gamingClean(ids)
   },
   {
     type: CleanerType.RecycleBin,
-    scan: () => window.kudu.recycleBinScan(),
-    clean: () => window.kudu.recycleBinClean()
+    scan: () => window.ilustre-manutencao.recycleBinScan(),
+    clean: () => window.ilustre-manutencao.recycleBinClean()
   },
   {
     type: CleanerType.Environment,
-    scan: () => window.kudu.environmentScan(),
-    clean: (ids) => window.kudu.environmentClean(ids)
+    scan: () => window.ilustre-manutencao.environmentScan(),
+    clean: (ids) => window.ilustre-manutencao.environmentClean(ids)
   },
   {
     type: CleanerType.Database,
-    scan: () => window.kudu.databaseScan(),
-    clean: (ids) => window.kudu.databaseClean(ids)
+    scan: () => window.ilustre-manutencao.databaseScan(),
+    clean: (ids) => window.ilustre-manutencao.databaseClean(ids)
   }
 ]
 
@@ -130,7 +130,7 @@ export function DashboardPage() {
     saveInFlight.current = true
     setSaving(true)
     try {
-      await window.kudu.settingsSet({ dashboardView: next })
+      await window.ilustre-manutencao.settingsSet({ dashboardView: next })
       updateSettings({ dashboardView: next })
     } catch {
       toast.error(t('simple.saveFailed'))
@@ -227,7 +227,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
 
   const refreshDrives = useCallback(() => {
     setDriveStatus('loading')
-    window.kudu
+    window.ilustre-manutencao
       ?.diskDrives?.()
       .then((nextDrives) => {
         setDrives(nextDrives)
@@ -250,7 +250,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
     startupLoadAttemptedRef.current = true
     const startupStore = useStartupStore.getState()
     startupStore.setLoading(true)
-    window.kudu
+    window.ilustre-manutencao
       .startupList()
       .then((items) => startupStore.setItems(items))
       .catch(() => startupStore.setError(t('toastStartupCheckFailed')))
@@ -415,13 +415,13 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       const category = run.category('Registry')
       try {
         setPhaseLabel(t('phaseLabelScanningRegistry'))
-        const entries = await window.kudu.registryScan()
+        const entries = await window.ilustre-manutencao.registryScan()
         category.itemsFound = entries.length
         category.skipped = entries.length
         const selectedIds = entries.filter((e) => e?.selected).map((e) => e.id)
         if (selectedIds.length === 0) return 0
         setPhaseLabel(t('phaseLabelFixingRegistry'))
-        const res = await run.mutate(() => window.kudu.registryFix(selectedIds))
+        const res = await run.mutate(() => window.ilustre-manutencao.registryFix(selectedIds))
         category.itemsCleaned = res.fixed
         category.skipped -= res.fixed
         category.errors = Math.max(res.failed, res.failures.length)
@@ -444,7 +444,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       malwareStore.setActionResult(null)
       try {
         setPhaseLabel(t('phaseLabelScanningMalware'))
-        const result = await window.kudu.malwareScan()
+        const result = await window.ilustre-manutencao.malwareScan()
         malwareStore.setScanResult(result)
         malwareStore.setThreats(result.threats)
         malwareStore.setActionResult(null)
@@ -462,7 +462,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
           details: t.details
         }))
         try {
-          const actionResult = await run.mutate(() => window.kudu.malwareQuarantine(paths, meta))
+          const actionResult = await run.mutate(() => window.ilustre-manutencao.malwareQuarantine(paths, meta))
           category.itemsCleaned = actionResult.succeeded
           category.skipped -= actionResult.succeeded
           category.errors = Math.max(actionResult.failed, category.skipped)
@@ -495,7 +495,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runPrivacyCheck = useCallback(async (): Promise<{ score: number; issues: number }> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingPrivacy'))
-      const state = await window.kudu.privacyScan()
+      const state = await window.ilustre-manutencao.privacyScan()
       return { score: state.score, issues: state.total - state.protected }
     } catch {
       toast.error(t('toastPrivacyCheckFailed'))
@@ -506,7 +506,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runStartupCheck = useCallback(async (): Promise<number> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingStartup'))
-      const items = await window.kudu.startupList()
+      const items = await window.ilustre-manutencao.startupList()
       useStartupStore.getState().setItems(items)
       return items.filter((i) => i.enabled && i.impact === 'high').length
     } catch {
@@ -518,7 +518,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
   const runSoftwareUpdateCheck = useCallback(async (): Promise<number> => {
     try {
       setPhaseLabel(t('phaseLabelCheckingSoftwareUpdates'))
-      const result = await window.kudu.softwareUpdateCheck()
+      const result = await window.ilustre-manutencao.softwareUpdateCheck()
       const updaterStore = useUpdaterStore.getState()
       updaterStore.setApps(result.apps)
       updaterStore.setUpToDate(result.upToDate)
@@ -538,14 +538,14 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
       const category = run.category('Stale Drivers')
       try {
         setPhaseLabel(t('phaseLabelScanningDrivers'))
-        const scanResult = await window.kudu.driverScan()
+        const scanResult = await window.ilustre-manutencao.driverScan()
         const stalePackages = scanResult.packages.filter((p) => !p.isCurrent && p.selected)
         category.itemsFound = stalePackages.length
         category.skipped = stalePackages.length
         if (stalePackages.length === 0) return { removed: 0, space: 0 }
         setPhaseLabel(t('phaseLabelRemovingStaleDrivers'))
         const cleanResult = await run.mutate(() =>
-          window.kudu.driverClean(stalePackages.map((p) => p.publishedName))
+          window.ilustre-manutencao.driverClean(stalePackages.map((p) => p.publishedName))
         )
         category.itemsCleaned = cleanResult.removed
         category.spaceSaved = cleanResult.spaceRecovered
@@ -1107,7 +1107,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
         </button>
       </section>
       {isRunning && (
-        <div className="kudu-operation" role="status">
+        <div className="ilustre-manutencao-operation" role="status">
           <div>
             <Loader2 className="h-4 w-4 shrink-0 animate-spin" strokeWidth={2} />
             <span>{phaseLabel || t('progressWorking')}</span>
@@ -1118,7 +1118,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
             )}
           </div>
           {stepProgress.total > 0 && (
-            <div className="kudu-operation-track">
+            <div className="ilustre-manutencao-operation-track">
               <i style={{ width: `${(stepProgress.current / stepProgress.total) * 100}%` }} />
             </div>
           )}
@@ -1127,7 +1127,7 @@ function AdvancedDashboard({ onBusyChange }: { onBusyChange: (busy: boolean) => 
 
       {phase === 'done' && result && (
         <div
-          className={cn('kudu-operation', resultHasIssues ? 'is-warning' : 'is-complete')}
+          className={cn('ilustre-manutencao-operation', resultHasIssues ? 'is-warning' : 'is-complete')}
           role="status"
         >
           {resultHasIssues ? (

@@ -14,7 +14,7 @@ const cloudPreview = new URLSearchParams(location.search).get('cloud') ?? 'unlin
 const settings = structuredClone(defaultSettings)
 if (cloudPreview !== 'unlinked') settings.cloud.apiKey = 'preview-only'
 settings.dashboardView =
-  localStorage.getItem('kudu-preview-dashboard-view') === 'advanced' ? 'advanced' : 'simple'
+  localStorage.getItem('ilustre-manutencao-preview-dashboard-view') === 'advanced' ? 'advanced' : 'simple'
 settings.theme = new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark'
 settings.language = 'en'
 settings.schedules = empty
@@ -441,7 +441,7 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   settingsSet: (partial) => {
     Object.assign(settings, partial)
     if (partial.dashboardView)
-      localStorage.setItem('kudu-preview-dashboard-view', partial.dashboardView)
+      localStorage.setItem('ilustre-manutencao-preview-dashboard-view', partial.dashboardView)
     return settings
   },
   onboardingGet: () => true,
@@ -601,7 +601,7 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   breachMonitorFetch: () => ({ emails: [], breaches: [] })
 }
 
-window.kudu = new Proxy(
+window.ilustre-manutencao = new Proxy(
   {},
   {
     get: (_, name: string) => {
@@ -621,7 +621,7 @@ window.kudu = new Proxy(
       }
     }
   }
-) as typeof window.kudu
+) as typeof window.ilustre-manutencao
 
 useSettingsStore.getState().setSettings(settings)
 

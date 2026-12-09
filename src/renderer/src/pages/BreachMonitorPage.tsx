@@ -207,7 +207,7 @@ export function BreachMonitorPage() {
             <button
               type="button"
               onClick={() =>
-                window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
+                window.open('https://agenciailustre.com.br/organisation/billing', '_blank')
               }
               className="rounded-xl px-5 py-2.5 text-[13px] font-semibold"
               style={{ background: 'var(--accent)', color: 'var(--text-on-accent)' }}
@@ -302,7 +302,7 @@ export function BreachMonitorPage() {
           action={
             <button
               onClick={() =>
-                window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
+                window.open('https://agenciailustre.com.br/organisation/billing', '_blank')
               }
               className="rounded-lg px-5 py-2.5 text-[13px] font-medium text-black transition-colors"
               style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}

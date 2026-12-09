@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Abrir Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Abrir Ilustre Manutenção",
   "quit": "Sair",
-  "scheduledTaskNotificationTitle": "Kudu - Tarefa Agendada",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Tarefa Agendada",
   "scheduledTaskNotificationBody": "A executar \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Verificação Concluída",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Verificação Concluída",
   "scanCompleteNotificationBody": "Foram encontrados {{itemCount}} itens ({{sizeMB}} MB) que podem ser limpos.",
   "scheduledScanName": "Verificação Agendada",
-  "rendererStartupFailureTitle": "Não foi possível iniciar o Kudu",
-  "rendererStartupFailureMessage": "O Kudu não conseguiu iniciar sua interface e precisa ser fechado. Inclua o arquivo de log indicado abaixo ao relatar este problema."
+  "rendererStartupFailureTitle": "Não foi possível iniciar o Ilustre Manutenção",
+  "rendererStartupFailureMessage": "O Ilustre Manutenção não conseguiu iniciar sua interface e precisa ser fechado. Inclua o arquivo de log indicado abaixo ao relatar este problema."
 }

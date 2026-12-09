@@ -170,7 +170,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
     }
     if (typeof validated.language === 'string') {
       await flushSettings()
-      app.emit('kudu:language-changed')
+      app.emit('ilustre-manutencao:language-changed')
     }
     // Restart game detector when gameMode settings change
     if ('gameMode' in validated) {
@@ -184,7 +184,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.SETTINGS_SELECT_BACKUP_DIR, async () => {
     const win = getWindow()
     const opts: Electron.OpenDialogOptions = {
-      title: 'Choose Kudu backup folder',
+      title: 'Choose Ilustre Manutenção backup folder',
       properties: ['openDirectory', 'createDirectory'],
       defaultPath: getBackupDir()
     }
@@ -252,7 +252,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.RESTORE_POINT_CREATE, (_event, description: string) => {
     if (typeof description !== 'string') description = ''
     // Sanitize: restrict to safe characters and cap length
-    const sanitized = (description || 'Kudu pre-clean restore point')
+    const sanitized = (description || 'Ilustre Manutenção pre-clean restore point')
       .replace(/[^A-Za-z0-9 ._\-()]/g, '')
       .slice(0, 200)
     return createRestorePoint(sanitized)
@@ -294,7 +294,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
     const win = getWindow()
     const opts: Electron.SaveDialogOptions = {
       title: 'Export deleted files',
-      defaultPath: 'kudu-deleted-files.csv',
+      defaultPath: 'ilustre-manutencao-deleted-files.csv',
       filters: [{ name: 'CSV', extensions: ['csv'] }]
     }
     const result =

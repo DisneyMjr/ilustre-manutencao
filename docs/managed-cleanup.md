@@ -1,6 +1,6 @@
 # Native cleanup operations
 
-Kudu offers optional tool-managed operations alongside ordinary file cleanup.
+Ilustre Manutenção offers optional tool-managed operations alongside ordinary file cleanup.
 
 - **uv Unused Packages:** discovers the configured location with `uv cache dir`, then runs `uv cache prune`.
 - **Unused pre-commit hook environments** runs `pre-commit gc` as the current, unelevated user. It requires an existing cache database in `PRE_COMMIT_HOME`, `$XDG_CACHE_HOME/pre-commit`, or the default `~/.cache/pre-commit`. Pre-commit determines which environments are unused. [pre-commit gc documentation](https://pre-commit.com/#pre-commit-gc)
@@ -14,9 +14,9 @@ The Windows Bun rule also now targets `${HOME}/.bun/install/cache`, its document
 
 Native operations are unselected by default. Select their row explicitly in the desktop cleaner. CLI users can add `--include-maintenance` to a scan with `--clean`; ordinary `--all --clean` does not opt in. Cloud bulk scans omit native operations, and cloud cleanup cannot execute them.
 
-Native operations display **Savings vary**. They contribute zero bytes to totals because the tools do not expose a consistent, trustworthy reclaimable-byte estimate. A successfully completed operation counts as one cleaned item, just as a directory does. Kudu does not claim a per-file native deletion log or secure overwrite for these tool-managed operations.
+Native operations display **Savings vary**. They contribute zero bytes to totals because the tools do not expose a consistent, trustworthy reclaimable-byte estimate. A successfully completed operation counts as one cleaned item, just as a directory does. Ilustre Manutenção does not claim a per-file native deletion log or secure overwrite for these tool-managed operations.
 
-Scans only check availability and discover paths; they never prune. Missing tools do not fall back to raw directory deletion. Before package pruning Kudu checks that the configured cache location has not changed. Arbitrary Kudu exclusions cannot be passed to these tools, so native operations are unavailable while exclusions are configured, and exclusions are checked again at execution. Commands run asynchronously with hidden windows and bounded timeouts; duplicate executions of the same operation are rejected.
+Scans only check availability and discover paths; they never prune. Missing tools do not fall back to raw directory deletion. Before package pruning Ilustre Manutenção checks that the configured cache location has not changed. Arbitrary Ilustre Manutenção exclusions cannot be passed to these tools, so native operations are unavailable while exclusions are configured, and exclusions are checked again at execution. Commands run asynchronously with hidden windows and bounded timeouts; duplicate executions of the same operation are rejected.
 
 Only fixed action identifiers are accepted in rule JSON. Rules cannot supply commands or arguments. Package commands run from the user home directory rather than the current project.
 

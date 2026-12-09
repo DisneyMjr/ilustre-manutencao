@@ -11,7 +11,7 @@ describe('cloudConnectionStateFromStatus', () => {
       cloudConnectionStateFromStatus({
         status: 'error',
         error:
-          'Kudu Cloud subscription required — add an active subscription to connect this device.'
+          'Ilustre Manutenção Cloud subscription required — add an active subscription to connect this device.'
       })
     ).toBe('subscription-required')
     expect(

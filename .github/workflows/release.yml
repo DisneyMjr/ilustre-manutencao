@@ -135,9 +135,9 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             npx electron-builder ${{ matrix.build-args }} --publish never \
               -c.win.azureSignOptions.endpoint="https://eus.codesigning.azure.net" \
-              -c.win.azureSignOptions.codeSigningAccountName="kudu-signing" \
-              -c.win.azureSignOptions.certificateProfileName="kudu-sign" \
-              -c.win.azureSignOptions.publisherName="Advent Development, Inc."
+              -c.win.azureSignOptions.codeSigningAccountName="ilustre-manutencao-signing" \
+              -c.win.azureSignOptions.certificateProfileName="ilustre-manutencao-sign" \
+              -c.win.azureSignOptions.publisherName="Agência Ilustre"
           else
             npx electron-builder ${{ matrix.build-args }} --publish never
           fi
@@ -207,10 +207,10 @@ jobs:
         shell: bash
         run: |
           version="${RELEASE_TAG#v}"
-          redundant="release-artifacts/release-windows-11-arm/Kudu-Portable-${version}-x64.zip"
+          redundant="release-artifacts/release-windows-11-arm/IlustreManutencao-Portable-${version}-x64.zip"
           if [ -f "$redundant" ]; then
-            test -s "release-artifacts/release-windows-latest/Kudu-Portable-${version}-x64.zip"
-            test -s "release-artifacts/release-windows-11-arm/Kudu-Portable-${version}-arm64.zip"
+            test -s "release-artifacts/release-windows-latest/IlustreManutencao-Portable-${version}-x64.zip"
+            test -s "release-artifacts/release-windows-11-arm/IlustreManutencao-Portable-${version}-arm64.zip"
             rm -- "$redundant"
           fi
       - name: Verify artifacts and manifests, upload, then publish

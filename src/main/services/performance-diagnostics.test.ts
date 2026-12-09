@@ -72,7 +72,7 @@ function session(): DiagnosticSession {
 let dir: string
 let store: DiagnosticsStore
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'kudu-diagnostics-test-'))
+  dir = await mkdtemp(join(tmpdir(), 'ilustre-manutencao-diagnostics-test-'))
   const key = randomBytes(32)
   store = new DiagnosticsStore(
     dir,

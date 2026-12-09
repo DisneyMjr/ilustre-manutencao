@@ -47,7 +47,7 @@ async function file(path: string, age = 120) {
   return path
 }
 beforeEach(async () => {
-  root = await realpath(await mkdtemp(join(tmpdir(), 'kudu-steam-')))
+  root = await realpath(await mkdtemp(join(tmpdir(), 'ilustre-manutencao-steam-')))
   state.roots = [join(root, 'Steam')]
   apps = join(state.roots[0], 'steamapps')
   await mkdir(apps, { recursive: true })
@@ -135,7 +135,7 @@ it('preserves CLI scan coverage and cleans fixture shaders only with --include-c
   const cli = async (...flags: string[]) => {
     const previousArgs = process.argv
     try {
-      process.argv = ['kudu', '--cli', ...flags, '--gaming', '--json']
+      process.argv = ['ilustre-manutencao', '--cli', ...flags, '--gaming', '--json']
       await runCli()
     } finally {
       process.argv = previousArgs

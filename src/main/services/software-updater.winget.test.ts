@@ -360,7 +360,7 @@ describe('runUpdates (winget)', () => {
     const scopeMessage =
       'This app is already installed for everyone.\r\nChoose Everyone to update it, or pass ALLUSERS=1 to msiexec.'
     beforeEach(async () => {
-      local = await realpath(await mkdtemp(join(tmpdir(), 'kudu-winget-')))
+      local = await realpath(await mkdtemp(join(tmpdir(), 'ilustre-manutencao-winget-')))
       logs = join(
         local,
         'Packages',

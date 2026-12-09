@@ -66,7 +66,7 @@ export function App() {
     const apply = (mode: 'dark' | 'light') => {
       root.classList.remove('dark', 'light')
       root.classList.add(mode)
-      window.kudu?.windowSetChromeTheme?.(mode)
+      window.ilustre-manutencao?.windowSetChromeTheme?.(mode)
     }
     if (theme === 'system') {
       const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -85,7 +85,7 @@ export function App() {
   }, [i18n.language])
 
   useEffect(() => {
-    const p = window.kudu?.onboardingGet?.()
+    const p = window.ilustre-manutencao?.onboardingGet?.()
     if (p) {
       p.then((done) => {
         setShowOnboarding(!done)
@@ -104,11 +104,11 @@ export function App() {
   const handleOnboardingComplete = async () => {
     setShowOnboarding(false)
     try {
-      await window.kudu?.onboardingSet?.(true)
+      await window.ilustre-manutencao?.onboardingSet?.(true)
     } catch (err) {
       // Swallowing this is what let the wizard come back on every launch with
       // nothing to go on (issue #269). The main process forwards renderer
-      // console errors into kudu.log.
+      // console errors into ilustre-manutencao.log.
       console.error('[onboarding] failed to persist completion:', err)
     }
   }

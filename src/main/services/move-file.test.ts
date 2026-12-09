@@ -36,7 +36,7 @@ describe('moveFile', () => {
   beforeEach(async () => {
     renameFailure.code = null
     copyHooks.afterCopy = null
-    dir = await mkdtemp(join(tmpdir(), 'kudu-move-file-'))
+    dir = await mkdtemp(join(tmpdir(), 'ilustre-manutencao-move-file-'))
   })
 
   afterEach(async () => {

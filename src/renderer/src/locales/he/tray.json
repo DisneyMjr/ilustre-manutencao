@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "פתח את Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "פתח את Ilustre Manutenção",
   "quit": "יציאה",
-  "scheduledTaskNotificationTitle": "Kudu - משימה מתוזמנת",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - משימה מתוזמנת",
   "scheduledTaskNotificationBody": "מפעיל את \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - הסריקה הושלמה",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - הסריקה הושלמה",
   "scanCompleteNotificationBody": "נמצאו {{itemCount}} פריטים ({{sizeMB}} MB) שניתן לנקות.",
   "scheduledScanName": "סריקה מתוזמנת",
-  "rendererStartupFailureTitle": "לא ניתן להפעיל את Kudu",
-  "rendererStartupFailureMessage": "Kudu לא הצליח להפעיל את הממשק שלו ועליו להיסגר. יש לצרף את קובץ היומן שמופיע למטה בעת דיווח על הבעיה."
+  "rendererStartupFailureTitle": "לא ניתן להפעיל את Ilustre Manutenção",
+  "rendererStartupFailureMessage": "Ilustre Manutenção לא הצליח להפעיל את הממשק שלו ועליו להיסגר. יש לצרף את קובץ היומן שמופיע למטה בעת דיווח על הבעיה."
 }

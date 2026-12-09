@@ -28,7 +28,7 @@ const severityConfig: Record<string, { color: string; bg: string; border: string
 }
 
 const shownSeverities: CveSeverity[] = ['critical', 'high']
-const CLOUD_BILLING_URL = 'https://cloud.usekudu.com/organisation/billing'
+const CLOUD_BILLING_URL = 'https://agenciailustre.com.br/organisation/billing'
 
 function isPlanError(error: string | null): boolean {
   const value = error?.toLowerCase() ?? ''

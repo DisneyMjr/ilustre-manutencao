@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Kudu openen",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Ilustre Manutenção openen",
   "quit": "Afsluiten",
-  "scheduledTaskNotificationTitle": "Kudu - Geplande taak",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Geplande taak",
   "scheduledTaskNotificationBody": "\"{{name}}\" wordt uitgevoerd...",
-  "scanCompleteNotificationTitle": "Kudu - Scan voltooid",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Scan voltooid",
   "scanCompleteNotificationBody": "{{itemCount}} items ({{sizeMB}} MB) gevonden die kunnen worden opgeschoond.",
   "scheduledScanName": "Geplande scan",
-  "rendererStartupFailureTitle": "Kudu kon niet starten",
-  "rendererStartupFailureMessage": "Kudu kon de interface niet starten en moet worden afgesloten. Voeg het hieronder vermelde logbestand toe wanneer je dit probleem meldt."
+  "rendererStartupFailureTitle": "Ilustre Manutenção kon niet starten",
+  "rendererStartupFailureMessage": "Ilustre Manutenção kon de interface niet starten en moet worden afgesloten. Voeg het hieronder vermelde logbestand toe wanneer je dit probleem meldt."
 }

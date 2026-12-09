@@ -282,8 +282,8 @@ export function CleanerPage() {
   const cleanTotalRef = useRef(1)
 
   useEffect(() => {
-    if (!window.kudu?.onScanProgress) return
-    return window.kudu.onScanProgress((data) => {
+    if (!window.ilustre-manutencao?.onScanProgress) return
+    return window.ilustre-manutencao.onScanProgress((data) => {
       // Each cleaner reports 0-100% independently. Scale to overall progress
       // based on which category we're currently processing.
       if (data.phase === 'cleaning') {
@@ -323,7 +323,7 @@ export function CleanerPage() {
       store.status !== ScanStatus.Complete ||
       store.cleanSummary ||
       store.selectedItems.size === 0 ||
-      !window.kudu?.cleanerBlockers
+      !window.ilustre-manutencao?.cleanerBlockers
     ) {
       setBlockers([])
       setCheckingBlockers(false)
@@ -335,7 +335,7 @@ export function CleanerPage() {
     setCheckingBlockers(true)
     const timer = window.setTimeout(async () => {
       try {
-        const result = await window.kudu.cleanerBlockers([...store.selectedItems])
+        const result = await window.ilustre-manutencao.cleanerBlockers([...store.selectedItems])
         if (!cancelled && blockerRequestRef.current === requestId) setBlockers(result)
       } catch {
         if (!cancelled && blockerRequestRef.current === requestId) setBlockers([])
@@ -351,7 +351,7 @@ export function CleanerPage() {
   }, [platform, store.status, store.cleanSummary])
 
   const handleRelaunch = useCallback(() => {
-    window.kudu.elevationRelaunch()
+    window.ilustre-manutencao.elevationRelaunch()
   }, [])
 
   const handleScan = useCallback(async () => {
@@ -367,15 +367,15 @@ export function CleanerPage() {
     const skippedForElevation: string[] = []
     try {
       const scanFns: Partial<Record<CleanerType, () => Promise<ScanResult[]>>> = {
-        [CleanerType.System]: () => window.kudu.systemScan(),
-        [CleanerType.Browser]: () => window.kudu.browserScan(),
-        [CleanerType.App]: () => window.kudu.appScan(),
-        [CleanerType.Gaming]: () => window.kudu.gamingScan(),
-        [CleanerType.RecycleBin]: () => window.kudu.recycleBinScan(),
-        [CleanerType.Shortcut]: () => window.kudu.shortcutScan(),
-        [CleanerType.Environment]: () => window.kudu.environmentScan(),
-        [CleanerType.Database]: () => window.kudu.databaseScan(),
-        [CleanerType.PrivacyTraces]: () => window.kudu.privacyTracesScan()
+        [CleanerType.System]: () => window.ilustre-manutencao.systemScan(),
+        [CleanerType.Browser]: () => window.ilustre-manutencao.browserScan(),
+        [CleanerType.App]: () => window.ilustre-manutencao.appScan(),
+        [CleanerType.Gaming]: () => window.ilustre-manutencao.gamingScan(),
+        [CleanerType.RecycleBin]: () => window.ilustre-manutencao.recycleBinScan(),
+        [CleanerType.Shortcut]: () => window.ilustre-manutencao.shortcutScan(),
+        [CleanerType.Environment]: () => window.ilustre-manutencao.environmentScan(),
+        [CleanerType.Database]: () => window.ilustre-manutencao.databaseScan(),
+        [CleanerType.PrivacyTraces]: () => window.ilustre-manutencao.privacyTracesScan()
       }
       for (let ci = 0; ci < scannableCategories.length; ci++) {
         const cat = scannableCategories[ci]
@@ -420,8 +420,8 @@ export function CleanerPage() {
       const requestId = ++requestRef.current
       let latest: CleanerBlocker[] = []
       try {
-        if (platform === 'win32' && window.kudu?.cleanerBlockers) {
-          latest = await window.kudu.cleanerBlockers(selectedIds)
+        if (platform === 'win32' && window.ilustre-manutencao?.cleanerBlockers) {
+          latest = await window.ilustre-manutencao.cleanerBlockers(selectedIds)
         }
       } catch {
         // Advisory preflight failures must not prevent the confirmation dialog.
@@ -458,15 +458,15 @@ export function CleanerPage() {
       setScopedClean(null)
       const selectedIdSet = new Set(selectedIds)
       const cleanFns: Partial<Record<CleanerType, (ids: string[]) => Promise<any>>> = {
-        [CleanerType.System]: (ids) => window.kudu.systemClean(ids),
-        [CleanerType.Browser]: (ids) => window.kudu.browserClean(ids, true),
-        [CleanerType.App]: (ids) => window.kudu.appClean(ids),
-        [CleanerType.Gaming]: (ids) => window.kudu.gamingClean(ids),
-        [CleanerType.RecycleBin]: () => window.kudu.recycleBinClean(),
-        [CleanerType.Shortcut]: (ids) => window.kudu.shortcutClean(ids),
-        [CleanerType.Environment]: (ids) => window.kudu.environmentClean(ids),
-        [CleanerType.Database]: (ids) => window.kudu.databaseClean(ids),
-        [CleanerType.PrivacyTraces]: (ids) => window.kudu.privacyTracesClean(ids)
+        [CleanerType.System]: (ids) => window.ilustre-manutencao.systemClean(ids),
+        [CleanerType.Browser]: (ids) => window.ilustre-manutencao.browserClean(ids, true),
+        [CleanerType.App]: (ids) => window.ilustre-manutencao.appClean(ids),
+        [CleanerType.Gaming]: (ids) => window.ilustre-manutencao.gamingClean(ids),
+        [CleanerType.RecycleBin]: () => window.ilustre-manutencao.recycleBinClean(),
+        [CleanerType.Shortcut]: (ids) => window.ilustre-manutencao.shortcutClean(ids),
+        [CleanerType.Environment]: (ids) => window.ilustre-manutencao.environmentClean(ids),
+        [CleanerType.Database]: (ids) => window.ilustre-manutencao.databaseClean(ids),
+        [CleanerType.PrivacyTraces]: (ids) => window.ilustre-manutencao.privacyTracesClean(ids)
       }
       let totalCleaned = 0,
         totalFiles = 0,
@@ -1461,7 +1461,7 @@ export function CleanerPage() {
                                   className="shrink-0 p-1 rounded transition-colors hover:bg-[var(--bg-hover-2)]"
                                   onClick={(e) => {
                                     e.stopPropagation()
-                                    window.kudu?.cleanerOpenLocation?.(result.items[0].path)
+                                    window.ilustre-manutencao?.cleanerOpenLocation?.(result.items[0].path)
                                   }}
                                 >
                                   <FolderOpen
@@ -1599,7 +1599,7 @@ export function CleanerPage() {
                                           onClick={(e) => {
                                             e.preventDefault()
                                             e.stopPropagation()
-                                            window.kudu?.cleanerOpenLocation?.(item.path)
+                                            window.ilustre-manutencao?.cleanerOpenLocation?.(item.path)
                                           }}
                                         >
                                           <FolderOpen

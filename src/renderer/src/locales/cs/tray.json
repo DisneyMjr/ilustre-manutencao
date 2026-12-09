@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Otevřít Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Otevřít Ilustre Manutenção",
   "quit": "Ukončit",
-  "scheduledTaskNotificationTitle": "Kudu – Naplánovaná úloha",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção – Naplánovaná úloha",
   "scheduledTaskNotificationBody": "Spouští se „{{name}}“…",
-  "scanCompleteNotificationTitle": "Kudu – Kontrola dokončena",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção – Kontrola dokončena",
   "scanCompleteNotificationBody": "Bylo nalezeno {{itemCount}} položek ({{sizeMB}} MB), které lze vyčistit.",
   "scheduledScanName": "Naplánovaná kontrola",
-  "rendererStartupFailureTitle": "Kudu se nepodařilo spustit",
-  "rendererStartupFailureMessage": "Kudu nemohl spustit své rozhraní a musí se zavřít. Při hlášení tohoto problému přiložte soubor protokolu uvedený níže."
+  "rendererStartupFailureTitle": "Ilustre Manutenção se nepodařilo spustit",
+  "rendererStartupFailureMessage": "Ilustre Manutenção nemohl spustit své rozhraní a musí se zavřít. Při hlášení tohoto problému přiložte soubor protokolu uvedený níže."
 }

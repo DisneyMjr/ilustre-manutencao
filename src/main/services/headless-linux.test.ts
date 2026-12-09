@@ -30,36 +30,36 @@ describe('headless Linux support (#614)', () => {
 
   describe('shouldRelaunchForHeadlessLinux', () => {
     it('leaves Windows, macOS, and Linux GUI launches alone', () => {
-      expect(shouldRelaunchForHeadlessLinux('win32', ['kudu', '--cli'])).toBe(false)
-      expect(shouldRelaunchForHeadlessLinux('darwin', ['kudu', '--daemon'])).toBe(false)
-      expect(shouldRelaunchForHeadlessLinux('linux', ['kudu'])).toBe(false)
-      expect(shouldRelaunchForHeadlessLinux('linux', ['kudu', '--minimized'])).toBe(false)
+      expect(shouldRelaunchForHeadlessLinux('win32', ['ilustre-manutencao', '--cli'])).toBe(false)
+      expect(shouldRelaunchForHeadlessLinux('darwin', ['ilustre-manutencao', '--daemon'])).toBe(false)
+      expect(shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao'])).toBe(false)
+      expect(shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao', '--minimized'])).toBe(false)
     })
 
     it.each(['--cli', '--daemon'])('relaunches Linux %s without an Ozone flag', (mode) => {
-      expect(shouldRelaunchForHeadlessLinux('linux', ['/opt/Kudu/kudu', mode])).toBe(true)
+      expect(shouldRelaunchForHeadlessLinux('linux', ['/opt/Ilustre Manutenção/ilustre-manutencao', mode])).toBe(true)
     })
 
     it.each(['headless', 'wayland', 'x11'])('preserves an explicit %s backend', (backend) => {
       expect(
-        shouldRelaunchForHeadlessLinux('linux', ['kudu', `--ozone-platform=${backend}`, '--cli'])
+        shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao', `--ozone-platform=${backend}`, '--cli'])
       ).toBe(false)
       expect(
-        shouldRelaunchForHeadlessLinux('linux', ['kudu', '--ozone-platform', backend, '--daemon'])
+        shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao', '--ozone-platform', backend, '--daemon'])
       ).toBe(false)
     })
 
     it('does not let an inherited recursion marker bypass headless setup', () => {
-      vi.stubEnv('KUDU_HEADLESS_REEXEC', '1')
-      expect(shouldRelaunchForHeadlessLinux('linux', ['kudu', '--cli'])).toBe(true)
+      vi.stubEnv('ILUSTRE_HEADLESS_REEXEC', '1')
+      expect(shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao', '--cli'])).toBe(true)
     })
   })
 
   describe('getHeadlessLinuxArgs', () => {
     it('prepends native flags and preserves all packaged CLI arguments', () => {
       const argv = [
-        '/opt/Kudu/kudu',
-        '--kudu-data-dir=/tmp/kudu data',
+        '/opt/Ilustre Manutenção/ilustre-manutencao',
+        '--ilustre-manutencao-data-dir=/tmp/ilustre-manutencao data',
         '--cli',
         'scan',
         '--system',
@@ -71,20 +71,20 @@ describe('headless Linux support (#614)', () => {
     })
 
     it('preserves the application path in development launches', () => {
-      const argv = ['/usr/bin/electron', '/home/user/Kudu project', '--cli', '--help']
+      const argv = ['/usr/bin/electron', '/home/user/Ilustre Manutenção project', '--cli', '--help']
       expect(getHeadlessLinuxArgs(argv)).toEqual([...LINUX_HEADLESS_FLAGS, ...argv.slice(1)])
     })
 
     it('does not duplicate flags or mutate argv', () => {
-      const argv = Object.freeze(['kudu', '--no-sandbox', '--disable-gpu', '--cli', 'clean'])
+      const argv = Object.freeze(['ilustre-manutencao', '--no-sandbox', '--disable-gpu', '--cli', 'clean'])
       const args = getHeadlessLinuxArgs(argv)
       expect(args).toEqual(['--ozone-platform=headless', ...argv.slice(1)])
-      expect(shouldRelaunchForHeadlessLinux('linux', ['kudu', ...args])).toBe(false)
+      expect(shouldRelaunchForHeadlessLinux('linux', ['ilustre-manutencao', ...args])).toBe(false)
     })
 
     it('leaves existing Ozone switches unchanged in either form', () => {
       for (const flags of [['--ozone-platform=x11'], ['--ozone-platform', 'wayland']]) {
-        expect(getHeadlessLinuxArgs(['kudu', ...flags, '--cli'])).toEqual([
+        expect(getHeadlessLinuxArgs(['ilustre-manutencao', ...flags, '--cli'])).toEqual([
           '--no-sandbox',
           '--disable-gpu',
           ...flags,
@@ -97,7 +97,7 @@ describe('headless Linux support (#614)', () => {
   describe('relaunchForHeadlessLinux', () => {
     beforeEach(() => {
       Object.defineProperty(process, 'platform', { value: 'linux', configurable: true })
-      process.argv = ['/opt/Kudu/kudu', '--cli', 'scan', '--json']
+      process.argv = ['/opt/Ilustre Manutenção/ilustre-manutencao', '--cli', 'scan', '--json']
     })
 
     it('replaces the current process with argv[0], user arguments and the environment intact', () => {
@@ -111,9 +111,9 @@ describe('headless Linux support (#614)', () => {
     })
 
     it('does not re-execute a GUI launch or an already configured CLI', () => {
-      process.argv = ['kudu']
+      process.argv = ['ilustre-manutencao']
       relaunchForHeadlessLinux()
-      process.argv = ['kudu', '--ozone-platform=headless', '--cli']
+      process.argv = ['ilustre-manutencao', '--ozone-platform=headless', '--cli']
       relaunchForHeadlessLinux()
       expect(mockExecve).not.toHaveBeenCalled()
     })
@@ -129,7 +129,7 @@ describe('headless Linux support (#614)', () => {
       Object.defineProperty(process, 'execve', { value: undefined, configurable: true })
       relaunchForHeadlessLinux()
       expect(console.error).toHaveBeenCalledWith(
-        'Failed to relaunch headless Kudu process:',
+        'Failed to relaunch headless Ilustre Manutenção process:',
         expect.any(Error)
       )
       expect(process.exit).toHaveBeenCalledWith(1)
@@ -141,7 +141,7 @@ describe('headless Linux support (#614)', () => {
         throw error
       })
       relaunchForHeadlessLinux()
-      expect(console.error).toHaveBeenCalledWith('Failed to relaunch headless Kudu process:', error)
+      expect(console.error).toHaveBeenCalledWith('Failed to relaunch headless Ilustre Manutenção process:', error)
       expect(process.exit).toHaveBeenCalledWith(1)
     })
   })

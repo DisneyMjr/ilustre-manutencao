@@ -16,7 +16,7 @@ export class CloudRejectedError extends Error {
   }
 }
 
-/** Fixed Kudu endpoint; never use a renderer URL, redirect, or log response bodies. */
+/** Fixed Ilustre Manutenção endpoint; never use a renderer URL, redirect, or log response bodies. */
 export function diagnosticAccount(): Promise<string> {
   return accountFingerprint(getSettings().cloud.apiKey, getMachineId())
 }
@@ -24,7 +24,7 @@ function accountFingerprint(apiKey: string, deviceId: string): Promise<string> {
   // A salted, purpose-specific credential fingerprint binds consent to the linked
   // account without persisting the API key. Run the KDF off the main thread.
   return new Promise((resolve, reject) => {
-    scrypt(apiKey, `kudu-diagnostics-v1:${deviceId}`, 32, (error, key) => {
+    scrypt(apiKey, `ilustre-manutencao-diagnostics-v1:${deviceId}`, 32, (error, key) => {
       if (error) reject(error)
       else resolve(key.toString('hex'))
     })
@@ -41,7 +41,7 @@ export async function diagnosticsRequest(
     throw new Error('Invalid diagnostic request')
   const key = getSettings().cloud.apiKey
   const deviceId = getMachineId()
-  if (!key) throw new Error('Link Kudu Cloud in Settings to use diagnostics.')
+  if (!key) throw new Error('Link Ilustre Manutenção Cloud in Settings to use diagnostics.')
   if (expectedAccount && (await accountFingerprint(key, deviceId)) !== expectedAccount)
     throw new Error('Cloud account changed. Review the upload again.')
   if (body && Buffer.byteLength(body) > 1048576)
@@ -50,7 +50,7 @@ export async function diagnosticsRequest(
   const timer = setTimeout(() => controller.abort(), 30000)
   try {
     const response = await fetch(
-      `https://cloud.usekudu.com/api/devices/${encodeURIComponent(deviceId)}/performance-diagnostics/${id}`,
+      `https://agenciailustre.com.br/api/devices/${encodeURIComponent(deviceId)}/performance-diagnostics/${id}`,
       {
         method,
         redirect: 'error',

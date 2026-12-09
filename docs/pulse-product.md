@@ -1,6 +1,6 @@
 # Pulse product design
 
-The production renderer now uses the selected Pulse direction: charcoal grey surfaces, warm amber primary actions, restrained mint meters, readable graphs, and contextual tool guidance. Kudu's logo, navigation groups, routes, and native operations remain connected to the existing product.
+The production renderer now uses the selected Pulse direction: charcoal grey surfaces, warm amber primary actions, restrained mint meters, readable graphs, and contextual tool guidance. Ilustre Manutenção's logo, navigation groups, routes, and native operations remain connected to the existing product.
 
 Synced with origin/main at 78f53fd0 (storage history, Recovery Centre, Cloud diagnostics, and schedule conditions/workflows). The design changes remain in the working tree. A safety stash preserves the full pre-sync design.
 
@@ -23,7 +23,7 @@ The colours now match the original Pulse concept exactly: page #101519, panels #
 
 Run `npm run dev:ui` and open http://localhost:5186/ui-preview.html. This loads the real React product with a separate, labelled, browser-only sample bridge. It never connects to Electron or changes the computer. Supported sample scans populate review screens; unsimulated operations intentionally return an error. Use `?theme=light` for light appearance and `?state=empty` for empty account/history fixtures. The preview entry is excluded from the Electron production build.
 
-The exploratory concept studios have been removed. Home now offers Simple mode with three outcome cards and Advanced mode containing the existing Pulse dashboard. The view is saved in Kudu settings; Simple is the default. Both modes follow the selected light or dark appearance.
+The exploratory concept studios have been removed. Home now offers Simple mode with three outcome cards and Advanced mode containing the existing Pulse dashboard. The view is saved in Ilustre Manutenção settings; Simple is the default. Both modes follow the selected light or dark appearance.
 
 ## Original redesign validation (before feature removal)
 

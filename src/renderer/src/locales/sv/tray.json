@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Öppna Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Öppna Ilustre Manutenção",
   "quit": "Avsluta",
-  "scheduledTaskNotificationTitle": "Kudu - Schemalagd aktivitet",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Schemalagd aktivitet",
   "scheduledTaskNotificationBody": "Kör \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Genomsökning slutförd",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Genomsökning slutförd",
   "scanCompleteNotificationBody": "Hittade {{itemCount}} objekt ({{sizeMB}} MB) som kan rensas.",
   "scheduledScanName": "Schemalagd genomsökning",
-  "rendererStartupFailureTitle": "Kudu kunde inte starta",
-  "rendererStartupFailureMessage": "Kudu kunde inte starta sitt gränssnitt och måste stängas. Bifoga loggfilen som visas nedan när du rapporterar problemet."
+  "rendererStartupFailureTitle": "Ilustre Manutenção kunde inte starta",
+  "rendererStartupFailureMessage": "Ilustre Manutenção kunde inte starta sitt gränssnitt och måste stängas. Bifoga loggfilen som visas nedan när du rapporterar problemet."
 }

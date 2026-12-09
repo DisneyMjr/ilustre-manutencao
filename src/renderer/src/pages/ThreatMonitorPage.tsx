@@ -64,7 +64,7 @@ export function ThreatMonitorPage() {
             <CloudAction
               label={t('planRequired.action')}
               onClick={() =>
-                window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
+                window.open('https://agenciailustre.com.br/organisation/billing', '_blank')
               }
             />
           }
@@ -123,7 +123,7 @@ export function ThreatMonitorPage() {
             <CloudAction
               label={t('inactive.action')}
               onClick={() =>
-                window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
+                window.open('https://agenciailustre.com.br/organisation/billing', '_blank')
               }
             />
           }

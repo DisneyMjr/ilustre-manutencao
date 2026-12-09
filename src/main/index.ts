@@ -76,11 +76,11 @@ if (process.argv.includes('--daemon') || process.argv.includes('--cli')) {
 
 // ─── Data directory override ────────────────────────────────
 // When relaunched as root (macOS/Linux), the elevated process receives
-// --kudu-data-dir=<path> so it reads/writes the original user's config
+// --ilustre-manutencao-data-dir=<path> so it reads/writes the original user's config
 // instead of /var/root/... or /root/...
-const dataDirFlag = process.argv.find((a) => a.startsWith('--kudu-data-dir='))
+const dataDirFlag = process.argv.find((a) => a.startsWith('--ilustre-manutencao-data-dir='))
 if (dataDirFlag) {
-  const dir = dataDirFlag.slice('--kudu-data-dir='.length)
+  const dir = dataDirFlag.slice('--ilustre-manutencao-data-dir='.length)
   if (dir && require('path').isAbsolute(dir)) {
     app.setPath('userData', dir)
   }
@@ -132,7 +132,7 @@ if (process.argv.includes('--cli')) {
 
 function initGui(): void {
   // Prevent multiple instances — if another is already running, focus it and quit this one
-  // Development previews can run alongside an installed Kudu copy. Packaged
+  // Development previews can run alongside an installed Ilustre Manutenção copy. Packaged
   // builds keep the normal single-instance guarantee.
   const gotLock = app.isPackaged ? app.requestSingleInstanceLock() : true
   if (!gotLock) {
@@ -258,7 +258,7 @@ function initGui(): void {
       // camp on, and the post-registration check below is what actually settles
       // it: whatever ends up registered has to be the command we asked for.
       const { writeFile, unlink, mkdtemp, rmdir } = await import('fs/promises')
-      const tmpDir = await mkdtemp(join(app.getPath('temp'), 'kudu-task-'))
+      const tmpDir = await mkdtemp(join(app.getPath('temp'), 'ilustre-manutencao-task-'))
       const tmpPath = join(tmpDir, `${randomUUID()}.xml`)
       await writeFile(tmpPath, '\uFEFF' + xml, 'utf-16le')
 
@@ -394,7 +394,7 @@ function initGui(): void {
 
     const contextMenu = Menu.buildFromTemplate([
       {
-        label: t('openKudu'),
+        label: t('openIlustreManutencao'),
         click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) {
             mainWindow.show()
@@ -430,7 +430,7 @@ function initGui(): void {
     tray.setToolTip(t('trayTooltip'))
     const contextMenu = Menu.buildFromTemplate([
       {
-        label: t('openKudu'),
+        label: t('openIlustreManutencao'),
         click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) {
             mainWindow.show()
@@ -674,7 +674,7 @@ function initGui(): void {
     })
 
     // Rebuild tray menu when language changes so labels update immediately
-    app.on('kudu:language-changed' as any, () => {
+    app.on('ilustre-manutencao:language-changed' as any, () => {
       rebuildTrayMenu()
     })
 

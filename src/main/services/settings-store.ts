@@ -6,7 +6,7 @@ import { randomUUID } from 'crypto'
 import { logError } from './logger'
 import { matchLocaleToLanguage } from '../../shared/languages'
 import type {
-  KuduSettings,
+  Ilustre ManutençãoSettings,
   ScheduleEntry,
   ScheduleTaskType,
   MalwareAllowlistEntry,
@@ -19,7 +19,7 @@ let _configPath: string | null = null
 
 export function getDataDir(): string {
   if (!_dataDir) {
-    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'Kudu-Dev')
+    _dataDir = app.isPackaged ? app.getPath('userData') : join(app.getPath('userData'), 'IlustreManutencao-Dev')
   }
   return _dataDir
 }
@@ -32,7 +32,7 @@ function getConfigPath(): string {
 }
 
 interface StoreData {
-  settings: KuduSettings
+  settings: Ilustre ManutençãoSettings
   onboardingComplete: boolean
   machineId: string
   /** Last known main-window geometry; null until the window is first sized. */
@@ -350,7 +350,7 @@ function writeStore(data: StoreData): void {
   throw lastErr
 }
 
-export function getSettings(): KuduSettings {
+export function getSettings(): Ilustre ManutençãoSettings {
   return readStore().settings
 }
 
@@ -389,7 +389,7 @@ function runLocked(what: string, mutate: (data: StoreData) => boolean | void): P
   })
 }
 
-export function setSettings(partial: Partial<KuduSettings>): Promise<void> {
+export function setSettings(partial: Partial<Ilustre ManutençãoSettings>): Promise<void> {
   const write = runLocked('settings', (data) => {
     const patch = { ...partial }
     if (patch.schedules)

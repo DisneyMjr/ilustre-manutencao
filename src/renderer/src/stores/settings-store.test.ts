@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 
-// Stub window.kudu to prevent eager hydration side-effect
-vi.stubGlobal('window', { kudu: undefined })
+// Stub window.ilustre-manutencao to prevent eager hydration side-effect
+vi.stubGlobal('window', { ilustre-manutencao: undefined })
 
 import { useSettingsStore } from './settings-store'
 

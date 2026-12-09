@@ -14,7 +14,7 @@ function log(msg: string): void {
  * reports, and responds to remote commands. No GUI, no tray, no window.
  *
  * Usage:
- *   kudu --daemon [--api-key <key>]
+ *   ilustre-manutencao --daemon [--api-key <key>]
  */
 export async function runDaemon(): Promise<void> {
   const args = process.argv
@@ -48,14 +48,14 @@ export async function runDaemon(): Promise<void> {
   const settings = getSettings()
   if (!settings.cloud.apiKey) {
     log('Error: No cloud API key configured.')
-    log('Set one with: kudu --daemon --api-key <your-key>')
-    log('Or via:       kudu --cli config set cloud.apiKey <your-key>')
+    log('Set one with: ilustre-manutencao --daemon --api-key <your-key>')
+    log('Or via:       ilustre-manutencao --cli config set cloud.apiKey <your-key>')
     app.exit(1)
     return
   }
 
   // ─── Start ───────────────────────────────────────────────────
-  log(`Kudu daemon v${app.getVersion()} starting`)
+  log(`Ilustre Manutenção daemon v${app.getVersion()} starting`)
   log(`Platform: ${process.platform} (${process.arch})`)
   log(`PID: ${process.pid}`)
   log(`Config: ${app.getPath('userData')}`)

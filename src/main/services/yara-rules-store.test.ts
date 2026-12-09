@@ -229,7 +229,7 @@ describe('bundle integrity verification', () => {
 
 describe('caching large cloud rule files', () => {
   beforeAll(() => {
-    paths.userData = mkdtempSync(join(tmpdir(), 'kudu-yara-642-'))
+    paths.userData = mkdtempSync(join(tmpdir(), 'ilustre-manutencao-yara-642-'))
   })
   afterEach(() => vi.unstubAllGlobals())
   afterAll(() => rmSync(paths.userData, { recursive: true, force: true }))

@@ -79,7 +79,7 @@ export function DiagnosticsAccess({
             <button
               className="cloud-offer-action"
               onClick={() =>
-                window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
+                window.open('https://agenciailustre.com.br/organisation/billing', '_blank')
               }
             >
               {t('upgradeAction')} <ArrowRight size={16} aria-hidden="true" />

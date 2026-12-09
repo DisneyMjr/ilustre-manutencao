@@ -46,14 +46,14 @@ jobs:
           - os: windows-latest
             # The smoke executable must start unattended without a UAC prompt.
             # This override applies only to this unpublished test package.
-            args: --win --x64 -c.win.requestedExecutionLevel=asInvoker -c.nsis.runAfterFinish=false -c.nsis.createDesktopShortcut=false -c.nsis.createStartMenuShortcut=false -c.appId=com.kudu.package-smoke
-            executable: dist/win-unpacked/Kudu.exe
+            args: --win --x64 -c.win.requestedExecutionLevel=asInvoker -c.nsis.runAfterFinish=false -c.nsis.createDesktopShortcut=false -c.nsis.createStartMenuShortcut=false -c.appId=com.ilustre-manutencao.package-smoke
+            executable: dist/win-unpacked/IlustreManutencao.exe
           - os: windows-11-arm
-            args: --win nsis portable --arm64 --config electron-builder.arm64.yml -c.win.requestedExecutionLevel=asInvoker -c.nsis.runAfterFinish=false -c.nsis.createDesktopShortcut=false -c.nsis.createStartMenuShortcut=false -c.appId=com.kudu.package-smoke
-            executable: dist/win-arm64-unpacked/Kudu.exe
+            args: --win nsis portable --arm64 --config electron-builder.arm64.yml -c.win.requestedExecutionLevel=asInvoker -c.nsis.runAfterFinish=false -c.nsis.createDesktopShortcut=false -c.nsis.createStartMenuShortcut=false -c.appId=com.ilustre-manutencao.package-smoke
+            executable: dist/win-arm64-unpacked/IlustreManutencao.exe
           - os: ubuntu-24.04-arm
             args: --dir --linux --arm64
-            executable: dist/linux-arm64-unpacked/kudu
+            executable: dist/linux-arm64-unpacked/ilustre-manutencao
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -7,7 +7,7 @@ Windows ARM64 releases target Windows 11 on ARM and use native Electron, SQLite,
 - Run `npm ci` and `npm run package:win:arm64` on a Windows ARM64 machine with the Visual C++ build tools installed.
 - Cross-compilation also requires the ARM64 Visual C++ toolchain and target-specific native dependencies. Native Windows ARM64 CI is the supported release path.
 - `electron-builder.arm64.yml` extends the Windows configuration, retaining elevation, per-machine installation, and signing settings.
-- ARM installers are named `Kudu-Setup-<version>-arm64.exe`. Portable releases include `Kudu-Portable-<version>-arm64.exe` and `Kudu-Portable-<version>-arm64.zip`.
+- ARM installers are named `IlustreManutencao-Setup-<version>-arm64.exe`. Portable releases include `IlustreManutencao-Portable-<version>-arm64.exe` and `IlustreManutencao-Portable-<version>-arm64.zip`.
 - The packaged updater configuration selects `latest-arm64.yml`. Existing x64 installs retain their filenames and `latest.yml` channel.
 - Release verification requires both Windows architectures, their update metadata and checksums, and successful native platform builds before publication.
 - Chocolatey and WinGet continue distributing the x64 package. Native ARM64 downloads are available from GitHub Releases and the website once the first release containing them is published.

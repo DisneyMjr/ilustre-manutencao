@@ -1,9 +1,9 @@
-import type { KuduAPI } from '../../../preload/index'
+import type { Ilustre ManutençãoAPI } from '../../../preload/index'
 
 declare global {
   interface Window {
-    kudu: KuduAPI
+    ilustre-manutencao: Ilustre ManutençãoAPI
   }
 }
 
-export const api = window.kudu
+export const api = window.ilustre-manutencao

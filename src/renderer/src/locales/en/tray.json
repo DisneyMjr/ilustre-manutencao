@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Open Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Open Ilustre Manutenção",
   "quit": "Quit",
-  "scheduledTaskNotificationTitle": "Kudu - Scheduled Task",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção - Scheduled Task",
   "scheduledTaskNotificationBody": "Running \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu - Scan Complete",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção - Scan Complete",
   "scanCompleteNotificationBody": "Found {{itemCount}} items ({{sizeMB}} MB) that can be cleaned.",
   "scheduledScanName": "Scheduled Scan",
-  "rendererStartupFailureTitle": "Kudu could not start",
-  "rendererStartupFailureMessage": "Kudu could not start its interface and needs to close. Please include the log file shown below when reporting this problem."
+  "rendererStartupFailureTitle": "Ilustre Manutenção could not start",
+  "rendererStartupFailureMessage": "Ilustre Manutenção could not start its interface and needs to close. Please include the log file shown below when reporting this problem."
 }

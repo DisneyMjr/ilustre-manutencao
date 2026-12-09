@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * Fetch the latest YARA rules from the Kudu cloud API and write them
+ * Fetch the latest YARA rules from the Ilustre Manutenção cloud API and write them
  * to resources/yara-rules/ so they get bundled with the installer.
  *
  * Usage:
  *   node scripts/fetch-yara-rules.js                       # uses default URL
- *   KUDU_RULES_URL=https://... node scripts/fetch-yara-rules.js
+ *   ILUSTRE_RULES_URL=https://... node scripts/fetch-yara-rules.js
  *
  * If the API is unreachable, the script exits with code 0 and a warning —
  * the build will succeed without bundled rules (the app fetches rules
@@ -17,7 +17,7 @@ const { writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } = requir
 const { join } = require('path')
 const { createHash } = require('crypto')
 
-const RULES_URL = process.env.KUDU_RULES_URL || 'https://cloud.usekudu.com/api/yara-rules'
+const RULES_URL = process.env.ILUSTRE_RULES_URL || 'https://agenciailustre.com.br/api/yara-rules'
 const OUT_DIR = join(__dirname, '..', 'resources', 'yara-rules')
 const TIMEOUT_MS = 30_000
 

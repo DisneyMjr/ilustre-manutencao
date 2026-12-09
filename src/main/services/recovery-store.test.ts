@@ -38,11 +38,11 @@ import {
   removeRecoveryEntry
 } from './recovery-store'
 
-const target = { kind: 'registry-dword' as const, key: 'HKCU\\Software\\KuduTest', name: 'Enabled' }
+const target = { kind: 'registry-dword' as const, key: 'HKCU\\Software\\Ilustre ManutençãoTest', name: 'Enabled' }
 const record = (apply: () => Promise<void> = async () => {}) =>
   recordRecoveryChange('privacy', 'Test setting', target, null, 1, apply)
 beforeEach(async () => {
-  state.directory = await mkdtemp(join(tmpdir(), 'kudu-recovery-test-'))
+  state.directory = await mkdtemp(join(tmpdir(), 'ilustre-manutencao-recovery-test-'))
   state.available = true
   state.encryptions = 0
 })
@@ -60,7 +60,7 @@ describe('durable recovery journal', () => {
     })
     expect(await listRecoveryEntries()).toEqual([expect.objectContaining({ status: 'ready' })])
     expect(await readFile(join(state.directory, 'recovery/changes.json'), 'utf8')).not.toContain(
-      'KuduTest'
+      'Ilustre ManutençãoTest'
     )
   })
 

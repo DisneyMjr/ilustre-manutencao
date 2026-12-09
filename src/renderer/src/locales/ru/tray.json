@@ -1,12 +1,12 @@
 {
-  "trayTooltip": "Kudu",
-  "openKudu": "Открыть Kudu",
+  "trayTooltip": "Ilustre Manutenção",
+  "openIlustreManutencao": "Открыть Ilustre Manutenção",
   "quit": "Выход",
-  "scheduledTaskNotificationTitle": "Kudu — Запланированная задача",
+  "scheduledTaskNotificationTitle": "Ilustre Manutenção — Запланированная задача",
   "scheduledTaskNotificationBody": "Выполняется \"{{name}}\"...",
-  "scanCompleteNotificationTitle": "Kudu — Сканирование завершено",
+  "scanCompleteNotificationTitle": "Ilustre Manutenção — Сканирование завершено",
   "scanCompleteNotificationBody": "Найдено {{itemCount}} элементов ({{sizeMB}} МБ), которые можно очистить.",
   "scheduledScanName": "Запланированное сканирование",
-  "rendererStartupFailureTitle": "Не удалось запустить Kudu",
-  "rendererStartupFailureMessage": "Kudu не удалось запустить интерфейс, и приложение должно закрыться. При сообщении об этой проблеме приложите указанный ниже файл журнала."
+  "rendererStartupFailureTitle": "Не удалось запустить Ilustre Manutenção",
+  "rendererStartupFailureMessage": "Ilustre Manutenção не удалось запустить интерфейс, и приложение должно закрыться. При сообщении об этой проблеме приложите указанный ниже файл журнала."
 }

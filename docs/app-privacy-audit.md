@@ -1,6 +1,6 @@
 # Windows app access audit
 
-Privacy Shield's **App access** view reads camera, microphone, and location records for the Windows account running Kudu. Refresh rescans; the capability filter, identity search, and last-30-days filter narrow the list. Settings buttons open the corresponding Windows privacy page. Scans stay local and never change permissions or clear records.
+Privacy Shield's **App access** view reads camera, microphone, and location records for the Windows account running Ilustre Manutenção. Refresh rescans; the capability filter, identity search, and last-30-days filter narrow the list. Settings buttons open the corresponding Windows privacy page. Scans stay local and never change permissions or clear records.
 
 ## Interpreting the results
 
@@ -8,7 +8,7 @@ Privacy Shield's **App access** view reads camera, microphone, and location reco
 - Device, account, desktop, and entry settings are recorded consent values, not an effective authorization verdict. Policy and other controls can override them. Missing or unrecognized values remain unknown.
 - Desktop records may outlive an app installation or omit access. Their names come from recorded paths and do not establish publisher identity or trust.
 - Times are Windows FILETIME values parsed without floating-point loss. Invalid, pre-epoch, and future timestamps are not presented as valid usage. A zero end with a valid start is unfinished history; it is not evidence of current recording.
-- If Kudu runs with another account's credentials, that account's records are shown. The account label makes this explicit; Windows Settings can use the interactive account instead.
+- If Ilustre Manutenção runs with another account's credentials, that account's records are shown. The account label makes this explicit; Windows Settings can use the interactive account instead.
 
 ## Collection limits
 
