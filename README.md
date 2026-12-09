@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://agenciailustre.com.br"><img src="logo.png" alt="Ilustre Manutenção" width="128" /></a>
+</p>
+
 <h1 align="center">Ilustre Manutenção</h1>
 
 <p align="center">
