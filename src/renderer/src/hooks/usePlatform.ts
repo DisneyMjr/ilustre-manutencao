@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import type { PlatformInfo } from '../../../shared/types'
 import { getPlatformInfo } from '../../../shared/platform-info'
 
-const defaultInfo = getPlatformInfo(globalThis.window?.ilustre-manutencao?.platform ?? 'win32')
+const defaultInfo = getPlatformInfo(globalThis.window?.ilustreManutencao?.platform ?? 'win32')
 
 const PlatformContext = createContext<PlatformInfo>(defaultInfo)
 
