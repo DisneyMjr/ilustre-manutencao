@@ -91,10 +91,10 @@ linux:
 # A versioned basename makes doInstall delete the old file and write a new
 # name, leaving desktop/menu Exec= paths pointing at a missing binary.
 appImage:
-  artifactName: IlustreManutencao-${arch}.${ext}
+  artifactName: Ilustre Manutenção-${arch}.${ext}
 
 deb:
-  artifactName: IlustreManutencao-${version}-${arch}.${ext}
+  artifactName: Ilustre Manutenção-${version}-${arch}.${ext}
   depends:
     - libgtk-3-0
     - libnss3

@@ -84,7 +84,7 @@ it('uses only the fixed Cloud destination and rejects redirects', async () => {
   ).resolves.toEqual({ deleted: true })
   expect(fetcher.mock.calls[0]).toEqual([
     expect.stringMatching(
-      /^https:\/\/cloud\.ilustre-manutencao\.com\/api\/devices\/device-id\/performance-diagnostics\//
+      /^https:\/\/agenciailustre\.com\.br\/api\/devices\/device-id\/performance-diagnostics\//
     ),
     expect.objectContaining({ redirect: 'error', method: 'DELETE' })
   ])

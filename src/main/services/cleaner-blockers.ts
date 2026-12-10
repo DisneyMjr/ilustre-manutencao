@@ -142,6 +142,15 @@ function normalizedProcessName(value: string): string {
     .toLowerCase()
 }
 
+/**
+ * Compares display names with exe basenames: the rebrand made the Windows
+ * process display name "Ilustre Manutenção" (space + diacritic) while the
+ * executable is "IlustreManutencao.exe", so strip diacritics and whitespace.
+ */
+function canonicalProcessName(value: string): string {
+  return normalizedProcessName(value).normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, '')
+}
+
 function sameWindowsPath(a: string, b: string): boolean {
   return a.replace(/\//g, '\\').toLowerCase() === b.replace(/\//g, '\\').toLowerCase()
 }
@@ -171,6 +180,7 @@ export function parseRestartManagerBlockers(
   // Restart Manager is Windows-only, so parse this as a Windows path even
   // when the pure parser is exercised by macOS/Linux CI.
   const ownProcessName = normalizedProcessName(win32.basename(currentExecutable))
+  const ownCanonicalName = canonicalProcessName(ownProcessName)
   const blockers = new Map<string, CleanerBlocker>()
 
   for (const entry of parsed) {
@@ -188,7 +198,7 @@ export function parseRestartManagerBlockers(
     // Electron process merely because the current host is electron.exe.
     if (
       (executablePath && sameWindowsPath(executablePath, currentExecutable)) ||
-      (ownProcessName !== 'electron' && normalized === ownProcessName)
+      (ownProcessName !== 'electron' && canonicalProcessName(normalized) === ownCanonicalName)
     )
       continue
 
