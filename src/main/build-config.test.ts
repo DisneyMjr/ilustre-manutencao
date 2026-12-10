@@ -53,6 +53,12 @@ describe('electron-builder.yml', () => {
     expect([...targets]).toEqual([[architecture, ['AppImage', 'deb']]])
   })
 
+  it('pins the stable ASCII executable name', () => {
+    // productName ("Ilustre Manutenção") would otherwise become the packed
+    // exe filename, breaking the package-smoke paths and uninstaller name.
+    expect(option('win', 'executableName')).toBe('IlustreManutencao')
+  })
+
   it('requests admin for the app executable', () => {
     // Ilustre Manutenção edits HKLM, system directories and other machine-wide state, so the
     // manifest asks for elevation rather than re-launching at runtime.

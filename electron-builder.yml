@@ -35,6 +35,10 @@ win:
       arch:
         - x64
   icon: resources/icon.ico
+  # productName has spaces/diacritics ("Ilustre Manutenção"), which would leak
+  # into the packed exe name; pin the stable ASCII filename every smoke test,
+  # shortcut and the uninstaller expect.
+  executableName: IlustreManutencao
   requestedExecutionLevel: requireAdministrator
 
 nsis:
